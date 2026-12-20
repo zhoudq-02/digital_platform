@@ -182,11 +182,26 @@
     .shot figcaption { padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
     .shot figcaption b { display: block; color: var(--text); font-size: 14.5px; margin-bottom: 3px; }
 
-    /* SOP Timeline */
+    /* SOP Timeline & Interactive Video Player */
+    .video-shell {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; margin-bottom: 18px; box-shadow: 0 18px 44px rgba(0,0,0,.35);
+    }
+    .video-shell video { width: 100%; display: block; background: #071017; max-height: 760px; }
+    .video-bar {
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted);
+    }
     .sop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
-    .sop-step { background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; }
-    .sop-time { font-size: 12px; color: var(--accent); font-weight: 700; }
-    .sop-step h4 { margin: 4px 0 6px; font-size: 16px; }
+    .sop-step {
+      background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: transform .15s, border-color .15s, background .15s;
+    }
+    .sop-step:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--bg-card); }
+    .sop-step.playing { background: #143538; border-color: var(--accent); box-shadow: 0 0 0 1px rgba(92,230,196,0.35); }
+    .sop-time { font-size: 12px; color: var(--accent); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .sop-jump { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--accent-dim); color: var(--accent); }
+    .sop-step h4 { margin: 5px 0 6px; font-size: 16px; }
     .sop-step p { margin: 0; font-size: 13.8px; color: var(--muted); }
 
     /* Lightbox */
@@ -239,9 +254,10 @@
           <span class="tag">SDL2 手柄 6DoF 综合 P 控制</span>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#sandbox">立即体验 3D 交互沙盘</a>
+          <a class="btn btn-primary" href="#sop">▶ 观看本机六幕实录视频</a>
+          <a class="btn" href="#sandbox">体验 3D 交互沙盘</a>
           <a class="btn" href="#results">查看覆盖率实测对比</a>
-          <a class="btn" href="SHOWCASE.md">阅读完整展示方案 (Markdown)</a>
+          <a class="btn" href="SHOWCASE.md">阅读完整展示方案</a>
         </div>
       </div>
       <div class="hero-card">
@@ -554,44 +570,55 @@
     </div>
   </section>
 
-  <!-- 5-Minute Live Demo SOP -->
+  <!-- 5-Minute Live Demo SOP & Recorded Workstation Video -->
   <section class="block" id="sop">
     <div class="sec-head">
-      <small>Live Workstation Demo Script</small>
-      <h2>现场实机演示 5 分钟黄金动线 (SOP)</h2>
-      <p>在 RTX 工作站执行 <code>python3 start.py</code> 进行现场汇报或验收演示时，推荐按以下 6 幕节奏依次呈现。</p>
+      <small>Live Workstation Demo Recording &amp; Script</small>
+      <h2>本机实机仿真六幕全流程实录 &amp; 5 分钟黄金动线 (SOP)</h2>
+      <p>以下视频在 RTX 工作站通过 <code>python3 start.py</code> 原生全界面实机录制。点击下方任意一幕卡片可直接跳转至对应章节播放。</p>
     </div>
 
-    <div class="sop-grid">
-      <div class="sop-step">
-        <div class="sop-time">第 1 幕 · 0:00 – 0:45</div>
-        <h4>场景全景与后部检修抽屉交互</h4>
-        <p>切换整体俯视与公共入口视角展示男女厕布局与双路相机，切至车尾近景鼠标拖拽拉出 340 mm 水箱/集尘箱检修抽屉。</p>
+    <div class="video-shell">
+      <video id="sop-video" controls preload="metadata" poster="media/live-demo-poster.png">
+        <source src="media/live-workstation-demo.mp4" type="video/mp4">
+        您的浏览器不支持 HTML5 视频播放，请直接下载 <a href="media/live-workstation-demo.mp4">live-workstation-demo.mp4</a>。
+      </video>
+      <div class="video-bar">
+        <span id="now-playing-chapter">▶ 点击播放器或下方「第 1 幕 ～ 第 6 幕」卡片跳转章节观看（1440×900 高清 · 24 fps）</span>
+        <a href="media/live-workstation-demo.mp4" download>下载高清原片 MP4 (12.4 MB) ↓</a>
       </div>
-      <div class="sop-step">
-        <div class="sop-time">第 2 幕 · 0:45 – 1:25</div>
+    </div>
+
+    <div class="sop-grid" id="sop-chapters">
+      <div class="sop-step" data-seek="0" data-end="31.54" data-label="第 1 幕 · 场景全景与后部检修抽屉交互">
+        <div class="sop-time"><span>第 1 幕 · SOP 0:00–0:45</span><span class="sop-jump">▶ 跳转 0:00</span></div>
+        <h4>场景全景与后部检修抽屉交互</h4>
+        <p>切换整体俯视与公共入口视角展示男女厕布局与双路相机，切至车尾近景推拉 340 mm 水箱/集尘箱检修抽屉。</p>
+      </div>
+      <div class="sop-step" data-seek="31.54" data-end="48.88" data-label="第 2 幕 · 双 3D 雷达扫描与点云导出">
+        <div class="sop-time"><span>第 2 幕 · SOP 0:45–1:25</span><span class="sop-jump">▶ 跳转 0:32</span></div>
         <h4>双 3D 雷达扫描与点云导出</h4>
         <p>开启「3D 雷达与动态避障 → 原地扫描」，展示高低回波小地图、四向最近障碍距离、轮速里程计/IMU 并一键导出 PLY 点云。</p>
       </div>
-      <div class="sop-step">
-        <div class="sop-time">第 3 幕 · 1:25 – 2:15</div>
+      <div class="sop-step" data-seek="48.88" data-end="78.59" data-label="第 3 幕 · 三维曲面清扫点可视化编辑">
+        <div class="sop-time"><span>第 3 幕 · SOP 1:25–2:15</span><span class="sop-jump">▶ 跳转 0:49</span></div>
         <h4>三维曲面清扫点可视化编辑</h4>
-        <p>选中男厕 02 号洗手台并开启「显示清扫区域」，演示蓝色计划覆盖区、黄色工具作用圈，以及在三维台面上直接单击增删自定义点。</p>
+        <p>选中男厕 02 号洗手台并开启「显示清扫区域」，演示蓝色计划覆盖区、黄色工具作用圈步进，以及三维台面交互加点与喷水预览。</p>
       </div>
-      <div class="sop-step">
-        <div class="sop-time">第 4 幕 · 2:15 – 3:35</div>
+      <div class="sop-step" data-seek="78.59" data-end="154.59" data-label="第 4 幕 · 多工位自动换工具与刚柔耦合清洁">
+        <div class="sop-time"><span>第 4 幕 · SOP 2:15–3:35</span><span class="sop-jump">▶ 跳转 1:19</span></div>
         <h4>多工位自动换工具与刚柔耦合清洁</h4>
         <p>跨洁具多选坐便 01 + 洗手台 02 启动清洁，近景观察 MoveIt 2 避障取还工具、18 点供水管动态避障弯曲、绿色已扫网格增长与污渍消除。</p>
       </div>
-      <div class="sop-step">
-        <div class="sop-time">第 5 幕 · 3:35 – 4:25</div>
+      <div class="sop-step" data-seek="154.59" data-end="175.84" data-label="第 5 幕 · SDL2 手柄综合 P 点遥操作与示教">
+        <div class="sop-time"><span>第 5 幕 · SOP 3:35–4:25</span><span class="sop-jump">▶ 跳转 2:35</span></div>
         <h4>SDL2 手柄综合 P 点遥操作与示教</h4>
         <p>开启手柄演示 Link6/TCP 平移+转姿同时控制与 Y 键底盘全向切换，配合实时高亮手柄图记录 P1/P2 姿态并顺序回放。</p>
       </div>
-      <div class="sop-step">
-        <div class="sop-time">第 6 幕 · 4:25 – 5:00</div>
+      <div class="sop-step" data-seek="175.84" data-end="999" data-label="第 6 幕 · 开放词汇腕部视觉与多工位扩展">
+        <div class="sop-time"><span>第 6 幕 · SOP 4:25–5:00</span><span class="sop-jump">▶ 跳转 2:56</span></div>
         <h4>开放词汇腕部视觉与多工位扩展</h4>
-        <p>加载 SAM 3 或 YOLOE-26x 文字提示分割模型，展示腕部 RGB-D 实时实例掩膜定位与五类随机物品自主分拣能力。</p>
+        <p>加载 SAM 3 文字提示分割模型，展示腕部 RGB-D 实时五类实例掩膜、质心与短轴定位，并自主完成物品抓取与分拣入框。</p>
       </div>
     </div>
   </section>
@@ -689,6 +716,34 @@
     window.addEventListener('resize', draw);
     new ResizeObserver(draw).observe(plan);
     draw();
+  })();
+
+  // Interactive 6-Act Video Chapter Seeking & Active Highlight
+  (() => {
+    const video = document.getElementById('sop-video');
+    const label = document.getElementById('now-playing-chapter');
+    const cards = Array.from(document.querySelectorAll('#sop-chapters .sop-step'));
+    if (!video || !cards.length) return;
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const t = parseFloat(card.dataset.seek || '0');
+        video.currentTime = t;
+        video.play().catch(() => {});
+        video.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      cards.forEach(card => {
+        const s = parseFloat(card.dataset.seek || '0');
+        const e = parseFloat(card.dataset.end || '9999');
+        const active = t >= s && t < e;
+        card.classList.toggle('playing', active);
+        if (active && label) {
+          label.textContent = '▶ 正在播放：' + card.dataset.label;
+        }
+      });
+    });
   })();
 </script>
 </body>

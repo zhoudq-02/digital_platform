@@ -116,7 +116,12 @@ flowchart LR
   4. **六大核心技术卡片与高清仿真图集灯箱预览**。
 - **线上开启方式**：代码推送到 GitHub / Gitee 后，在仓库 `Settings → Pages` 中将部署目录选为 `main` 分支的 `/docs` 文件夹，即可获得永久在线分享链接。
 
-### 载体三：工作站现场实机演示 5 分钟黄金动线（SOP）
+### 载体三：工作站现场实机演示 5 分钟黄金动线（SOP 及本机实录视频）
+
+> **本机实机录制视频已随仓交付**：
+> - 高清完整版（`1440×900` H.264，12.3 MB）：[`docs/media/live-workstation-demo.mp4`](media/live-workstation-demo.mp4)（各幕对应视频时间点：`0:00` / `0:32` / `0:49` / `1:19` / `2:35` / `2:56`）
+> - 仓库主页动态预览（GIF，2.2 MB）：[`docs/media/live-demo-preview.gif`](media/live-demo-preview.gif)
+> - 带六幕一键跳转播放器的 Web 门户：[`docs/index.html#sop`](index.html)
 
 在配备 RTX 显卡的 Ubuntu 工作站上进行现场演示时，推荐按以下 **6 幕 · 5 分钟标准脚本** 操作，节奏紧凑且覆盖全部技术亮点：
 
