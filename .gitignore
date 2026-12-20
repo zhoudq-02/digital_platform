@@ -1,0 +1,26 @@
+# Large simulation runtime & deep learning weights (multi-GB)
+/isaac-sim-6.2.0/
+/model/
+
+# Prepackaged system/ROS shared libraries for MoveIt 2 (rebuild via build.sh)
+/task_hall/moveit_nova5/deps/
+/task_hall/moveit_nova5/*.o
+/task_hall/moveit_nova5/planner.new
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local agent / cloud / editor state directories
+.agents/
+.aws/
+.codex/
+.vscode/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*~

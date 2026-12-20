@@ -1,0 +1,469 @@
+#usda 1.0
+
+over "World"
+{
+    over "Robot"
+    {
+        # The four wheel drives now hold position without anchoring the chassis.
+        over "ParkingBrake" (active = false) {}
+
+        over "RestroomArmRiser"
+        {
+            double3 xformOp:translate = (0.05, 0, 0.496)
+        }
+
+        over "RestroomLiftIntermediate"
+        {
+            double3 xformOp:translate = (0.05, 0, 0.36)
+        }
+
+        over "Base" (
+            variants = {
+                string mount = "recessedLift"
+            }
+        )
+        {
+            over "chassis"
+            {
+                over "RestroomLiftGuide"
+                {
+                    double3 xformOp:translate = (0.05, 0, 0.2255)
+                }
+
+                over "UnderbodyLidarMount" (
+                    active = false
+                )
+                {
+                }
+
+                over "EquipmentCabinet"
+                {
+                    float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                    double3 xformOp:translate:compact = (-0.022, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                }
+
+                over "WaterTank"
+                {
+                    float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                    double3 xformOp:translate:compact = (-0.022, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact", "xformOp:translate", "xformOp:translate:service"]
+                }
+
+                over "WaterSupplyGuide"
+                {
+                    float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                    double3 xformOp:translate:compact = (-0.022, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact", "xformOp:translate"]
+                }
+
+                over "CleaningToolPedestal"
+                {
+                    float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                    double3 xformOp:translate:compact = (-0.022, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                }
+
+                over "VacuumAssembly"
+                {
+                    over "Mount"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                    }
+
+                    over "DustBin"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact", "xformOp:translate:service"]
+                    }
+
+                    over "NozzleDock"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                    }
+
+                    over "IntakeLine"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact", "xformOp:translate:service"]
+                    }
+
+                    over "FilterDuct"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                    }
+
+                    over "FanMotor"
+                    {
+                        float3 xformOp:scale:compact = (0.85, 0.82, 1)
+                        double3 xformOp:translate:compact = (-0.022, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                    }
+                }
+
+                over "CleaningToolRack"
+                {
+                    # The recessed tray and its ribs replace the square-ended shelf.
+                    over "Back" (active = false) {}
+                    over "EndL" (active = false) {}
+                    over "EndR" (active = false) {}
+                    over "ToolShelf" (active = false) {}
+                    over "BasePin380" (active = false) {}
+                    over "BasePin1800" (active = false) {}
+                    over "BasePin4200" (active = false) {}
+                    over "BasePin5620" (active = false) {}
+
+                    over "UsedBrushBin"
+                    {
+                        double3 xformOp:translate = (-0.154, 0.208, 0.262)
+                    }
+
+                    over "ServiceLights"
+                    {
+                        float3 xformOp:scale:compact = (1, 0.96, 1)
+                        double3 xformOp:translate:compact = (0.015, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:scale:compact"]
+                    }
+
+                    over "Vacuum"
+                    {
+                        double3 xformOp:translate = (-0.207, -0.16, 0.435)
+                    }
+
+                    over "VacuumSaddle"
+                    {
+                        double3 xformOp:translate:compact = (0.023, 0.069, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:compact", "xformOp:translate"]
+                    }
+                }
+            }
+        }
+
+        over "Arm"
+        {
+            double3 xformOp:translate:mount = (0.05, 0, 0.496)
+        }
+
+        over "RestroomRiserJoint"
+        {
+            point3f physics:localPos0 = (0.05, 0, 0.2555)
+        }
+
+        over "RestroomLiftIntermediateJoint"
+        {
+            point3f physics:localPos0 = (0.05, 0, 0.2295)
+        }
+
+        over "DetachableTools"
+        {
+            over "Vacuum"
+            {
+                double3 xformOp:translate = (-0.207, -0.16, 0.7455)
+            }
+        }
+
+        over "ToolLatches"
+        {
+            over "VacuumRack"
+            {
+                point3f physics:localPos0 = (-0.207, -0.16, 0.725)
+            }
+        }
+
+        over "RackCamJaws"
+        {
+            over "Vacuum"
+            {
+                over "LeftJaw"
+                {
+                    double3 xformOp:translate = (-0.244, -0.13, 0.6965)
+                }
+
+                over "RightJaw"
+                {
+                    double3 xformOp:translate = (-0.17, -0.13, 0.6965)
+                }
+            }
+        }
+
+        over "RackSpringPivots"
+        {
+            over "VacuumLeftPivot"
+            {
+                point3f physics:localPos0 = (-0.244, -0.13, 0.676)
+            }
+
+            over "VacuumRightPivot"
+            {
+                point3f physics:localPos0 = (-0.17, -0.13, 0.676)
+            }
+        }
+    }
+
+    over "Interior"
+    {
+        over "Men"
+        {
+            over "Stalls"
+            {
+                over "Stall02"
+                {
+                    over "SquatPan"
+                    {
+                        over "CleaningTarget"
+                        {
+                            over "Dock"
+                            {
+                                double3 xformOp:translate = (-0.64, 0, -0.004)
+                            }
+                        }
+                    }
+                }
+
+                over "Stall03"
+                {
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            over "CleaningTarget"
+                            {
+                                over "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.45, 0, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "Stall04"
+                {
+                    over "SquatPan"
+                    {
+                        over "CleaningTarget"
+                        {
+                            over "Dock"
+                            {
+                                double3 xformOp:translate = (-0.64, 0, -0.004)
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Wash"
+            {
+                over "Basin02"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin03"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin01"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+            }
+
+            over "Urinals"
+            {
+                over "Urinal01"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.911, 0, 0)
+                        }
+                    }
+                }
+
+                over "Urinal02"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.911, 0, 0)
+                        }
+                    }
+                }
+
+                over "Urinal03"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.911, 0, 0)
+                        }
+                    }
+                }
+
+                over "Urinal04"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.911, 0, 0)
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Women"
+        {
+            over "Stalls"
+            {
+                over "Stall01"
+                {
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            over "CleaningTarget"
+                            {
+                                over "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.45, 0, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "Stall02"
+                {
+                    over "SquatPan"
+                    {
+                        over "CleaningTarget"
+                        {
+                            over "Dock"
+                            {
+                                double3 xformOp:translate = (-0.64, 0, -0.004)
+                            }
+                        }
+                    }
+                }
+
+                over "Stall03"
+                {
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            over "CleaningTarget"
+                            {
+                                over "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.45, 0, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "Stall04"
+                {
+                    over "SquatPan"
+                    {
+                        over "CleaningTarget"
+                        {
+                            over "Dock"
+                            {
+                                double3 xformOp:translate = (-0.64, 0, -0.004)
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Wash"
+            {
+                over "Basin01"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin02"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin03"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.52, 0, -0.7908)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Stations"
+    {
+        over "Cleaning"
+        {
+            over "Toilet"
+            {
+                over "CleaningTarget"
+                {
+                    over "Dock"
+                    {
+                        double3 xformOp:translate = (-0.45, 0, 0)
+                    }
+                }
+            }
+        }
+    }
+}
+

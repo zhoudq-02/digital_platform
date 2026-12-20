@@ -1,0 +1,627 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (-2.4, 3.73, 1.78)
+                double3 target = (0.64, -0.79, 1.02)
+            }
+            string boundCamera = "/World/Cameras/RestroomWide"
+        }
+    }
+    defaultPrim = "World"
+    endTimeCode = 1728000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @assets/restroom_inset_vanities.usdc@,
+        @assets/restroom_surface_dirt.usdc@,
+        @assets/ranger_cover.usdc@,
+        @assets/ranger_hose.usdc@,
+        @assets/ranger_tool_bay.usdc@,
+        @assets/restroom_ranger.usda@,
+        @assets/restroom_equipment_cabinet.usda@,
+        @assets/restroom_arm_lift_enclosure.usda@,
+        @assets/restroom_passive_holders.usda@,
+        @assets/restroom_horizontal_rack.usda@,
+        @assets/restroom_disposable_brush.usda@,
+        @assets/restroom_water_supply_route.usda@,
+        @assets/restroom_spray_assembly.usda@,
+        @assets/restroom_vacuum_mount.usda@,
+        @assets/restroom_straight_heads.usda@,
+        @assets/restroom_tool_details.usda@,
+        @assets/restroom_rack_frame.usda@,
+        @assets/restroom_vacuum_assembly.usda@,
+        @assets/restroom_fixture_colliders.usda@,
+        @assets/restroom_tool_latches.usda@,
+        @assets/restroom_tools.usda@,
+        @assets/restroom_surface_targets.usda@,
+        @assets/restroom_tasks.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Interior" (
+        prepend references = @./assets/restroom_interior.usdc@
+    )
+    {
+        over "Architecture"
+        {
+            over "Lights"
+            {
+                over "Men0"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Men1"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Men2"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Men3"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Women0"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Women1"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Women2"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Women3"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby0"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby0Wash"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby1"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby1Wash"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby2"
+                {
+                    float inputs:exposure = 0.85
+                }
+
+                over "Lobby2Wash"
+                {
+                    float inputs:exposure = 0.85
+                }
+            }
+
+            over "Ceiling"
+            {
+                def Cylinder "MenCubicle1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (0.58, -0.94, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "MenCubicle2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (0.58, -2.54, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "MenCubicle3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (0.58, -4.14, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "MenCubicle4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (0.58, -5.74, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "WomenCubicle1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (2.82, -0.94, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "WomenCubicle2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (2.82, -2.54, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "WomenCubicle3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (2.82, -4.14, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "WomenCubicle4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    rel material:binding = </World/Interior/Finishes/LED>
+                    double radius = 0.142
+                    double3 xformOp:translate = (2.82, -5.74, 2.889)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+    }
+
+    def PhysicsScene "Physics" (
+        prepend apiSchemas = ["PhysxSceneAPI", "NewtonSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        token physxScene:solverType = "TGS"
+        uint physxScene:timeStepsPerSecond = 120
+    }
+
+    def Xform "Robot" (
+        references = @../mobile_manipulator/inspection.usda@</World/Robot>
+    )
+    {
+        double3 xformOp:translate:spawn = (-2.18, 0.08, 0.003)
+
+        over "Base"
+        {
+            over "chassis"
+            {
+                over "CleaningToolRack"
+                {
+                    over "VanityClothSaddle" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "VanityCloth" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "ToiletClothSaddle" (
+                        displayName = "喷水喷头卡槽"
+                    )
+                    {
+                    }
+
+                    over "ToiletCloth" (
+                        displayName = "喷水喷头卡槽定位"
+                    )
+                    {
+                    }
+                }
+
+                def Camera "SprayAssemblyCamera" (
+                    displayName = "供水组件近景"
+                )
+                {
+                    float focalLength = 26
+                    float horizontalAperture = 24
+                    float verticalAperture = 18
+                    float2 clippingRange = (0.025, 20)
+                    matrix4d xformOp:transform = ( (0.7546055222, 0.6561787149, 0, 0), (-0.1062228515, 0.1221562792, 0.9868102904, 0), (0.6475239082, -0.7446524945, 0.1618809771, 0), (0.48, -0.81, 0.64, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                def Camera "CabinetServiceCamera" (
+                    displayName = "车尾检修"
+                )
+                {
+                    float focalLength = 20
+                    float horizontalAperture = 25.6
+                    float verticalAperture = 14.4
+                    float2 clippingRange = (0.025, 20)
+                    # Keep the inspection view on the aisle side of nearby walls.
+                    matrix4d xformOp:transform = ((0.922063368351, -0.38703894474, -2.77555756156e-17, 0), (0.325113655737, 0.774535473963, 0.542582630045, 0), (-0.210000608567, -0.500295567468, 0.840002434267, 0), (-0.67, -0.48, 1.08, 1))
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                def Camera "ToolRackCamera"
+                {
+                    float focalLength = 15
+                    float2 clippingRange = (0.025, 20)
+                    matrix4d xformOp:transform = ( (0.7474093186836597, -0.6643638388299197, -2.7755575615628907e-17, 0), (0.5180794701316146, 0.5828394038980664, 0.626012693075701, 0), (-0.415900195928029, -0.46788772041903265, 0.7798128673650544, 0), (-0.4799999999999999, -0.26999999999999996, 1.15, 0.9999999999999998) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "DetachableTools"
+        {
+            over "VanityCloth" (
+                active = false
+            )
+            {
+            }
+
+            over "VanityPad" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "ToolLatches"
+        {
+            over "VanityClothRack" (
+                active = false
+            )
+            {
+            }
+
+            over "VanityClothRackPivot" (
+                active = false
+            )
+            {
+            }
+
+            over "VanityClothWrist" (
+                active = false
+            )
+            {
+            }
+
+            over "VanityClothReleaseHinge" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "Arm"
+        {
+            over "gripper_base_link"
+            {
+                over "RestroomWiper" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+
+    def "Stations"
+    {
+        def Xform "Cleaning" (
+            prepend references = @./assets/cleaning_station.usda@
+        )
+        {
+            double3 xformOp:translate = (1, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            over "Toilet"
+            {
+                custom token facility:type = "seatedToilet"
+                double3 xformOp:translate = (0, -0.94, 0)
+
+                over "Approach"
+                {
+                    double3 xformOp:translate = (-2.25, 0, 0)
+                }
+            }
+
+            over "Vanity"
+            {
+                custom token facility:type = "washbasin"
+                double3 xformOp:translate = (0, 1.02, 0)
+
+                over "Approach"
+                {
+                    double3 xformOp:translate = (-2.25, 0, 0)
+                }
+
+                over "MirrorGlass"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "MirrorFrame"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "Cabinet"
+                {
+                    rel material:binding = </World/Interior/Finishes/Oak>
+                }
+
+                over "StoneCountertop"
+                {
+                    rel material:binding = </World/Interior/Finishes/Stone>
+                }
+
+                over "RecessedPlinth"
+                {
+                    rel material:binding = </World/Interior/Finishes/Graphite>
+                }
+            }
+        }
+    }
+
+    def "Navigation"
+    {
+        def Xform "Waiting"
+        {
+            double3 xformOp:translate = (-2.18, 0.08, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "AisleEntry"
+        {
+            double3 xformOp:translate = (-1.25, 0.08, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "RestroomWide"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 19
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-0.8297839392385706, -0.5580847732931979, 0, 0), (0.0771176785438765, -0.11466181151918477, 0.9904067511053942, -0), (-0.5527309271587066, 0.8218236153807085, 0.13818273178967666, 0), (-2.399999999999999, 3.729999999999999, 1.7799999999999996, 0.9999999999999999) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "ToiletDetail"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 27
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.028059123236157144, -0.9996062652880975, 1.734723475976807e-18, 0), (0.35981046633175967, 0.01009994291457572, 0.9329707495260738, 0), (-0.9326034065567956, -0.026178341236682005, 0.3599521920043772, 0), (-1.8400000000000005, -1.0199999999999998, 1.6400000000000001, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "VanityDetail"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 26
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.08108802257808008, -0.996706944188901, 0, 0), (0.2539961046311295, 0.02066408986829528, 0.9669844746541321, 0), (-0.9638001408106295, -0.07841085891340714, 0.2548352914685732, 0), (-1.9099999999999997, 0.7800000000000001, 1.6899999999999997, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Lobby"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 9.2
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 0.03006159543187331, 0.9995480481097897, -0), (0, 0.9995480481097897, -0.03006159543187331, 0), (1.7000000000000002, 6.48, 1.57, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "MenStalls"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 12
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-0.07643082751033453, -0.9970748861575471, 1.7347234759768067e-18, 0), (0.1936850114114599, -0.014846934672655446, 0.9809514182085514, -0), (-0.9780820236363758, 0.07497492864111582, 0.19425322420652755, 0), (-2.7699999999999996, -3.1199999999999997, 1.68, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "MenWash"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 23.5
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-0.527773353517171, -0.8493852408166972, -1.387778780781445e-17, 0), (0.13822109881163644, -0.08588495460140516, 0.9866705136044239, -0), (-0.8380633718046283, 0.5207384057815165, 0.16273075180672394, 0), (-1.7399999999999993, 3.589999999999999, 1.6199999999999999, 0.9999999999999998) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "MenUrinals"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 15
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-0.08228877750048692, 0.9966085275058986, 0, 0), (-0.2878834137450792, -0.02377019012574045, 0.9573704184650086, 0), (0.9541235230241182, 0.07878084135061515, 0.28886308495225604, -0), (-0.6000000000000001, -3.4700000000000006, 1.5600000000000003, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "WomenStalls"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 13.1
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-0.19548952610789513, 0.9807057893079405, 0, 0), (-0.19117382803914423, -0.038107739808467295, 0.9808161742342698, 0), (0.9618921003184141, 0.19173928910001609, 0.1949349439183497, -0), (6.129999999999999, -2.78, 1.6799999999999997, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "WomenWash"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 21.5
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.5626746692077582, 0.8266784239545264, 1.3877787807814457e-17, 0), (-0.12848534951129748, 0.08745293144156052, 0.9878479132656188, -0), (0.8166325560451896, -0.5558369978243064, 0.15542361550537473, 0), (5.15, 0.050000000000000266, 1.63, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "SitePlan"
+        {
+            float2 clippingRange = (11.65, 30)
+            float focalLength = 24
+            float horizontalAperture = 175
+            token projection = "orthographic"
+            float verticalAperture = 98.4375
+            matrix4d xformOp:transform = ( (0, 1, 0, -0), (-1, 0, 0, 0), (0, 0, 1, 0), (1.7, -0.24, 14, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "SquatDetail"
+        {
+            float2 clippingRange = (0.035, 100)
+            float focalLength = 21
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.01769634349474064, -0.9998434074528453, 0, 0), (0.7885958528334951, 0.01395744872271674, 0.6147534225353818, 0), (-0.6146571567310748, -0.010878887729753546, 0.7887193604071315, 0), (-0.2700000000000002, -2.5600000000000005, 1.6400000000000003, 1.0000000000000002) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def "Lights"
+    {
+        def DiskLight "MenCubicle1"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (0.58, -0.94, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "MenCubicle2"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (0.58, -2.54, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "MenCubicle3"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (0.58, -4.14, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "MenCubicle4"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (0.58, -5.74, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "WomenCubicle1"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (2.82, -0.94, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "WomenCubicle2"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (2.82, -2.54, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "WomenCubicle3"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (2.82, -4.14, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def DiskLight "WomenCubicle4"
+        {
+            color3f inputs:color = (1, 0.94, 0.87)
+            float inputs:intensity = 16500
+            float inputs:radius = 0.142
+            double3 xformOp:translate = (2.82, -5.74, 2.874)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (1.74, -1.93, 1.36)
+                double3 target = (-0.025, 0, 0.545)
+            }
+            string boundCamera = "/World/Overview"
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @./inspection.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Robot" (
+        displayName = "RANGER AIR · NOVA5 · 公厕清洁车"
+        references = @../task_hall/restroom.usda@</World/Robot>
+    )
+    {
+        double3 xformOp:translate:spawn = (0, 0, 0.003)
+    }
+
+    over "Overview"
+    {
+        float focalLength = 35
+        matrix4d xformOp:transform = ( (0.7379472010425073, 0.6748584506943136, 0, 0), (-0.20077690660606218, 0.21954641912164308, 0.9547188086680624, -0), (0.6443000560664495, -0.7045320726392338, 0.29750965761708575, 0), (1.7400000000000002, -1.9300000000000006, 1.3600000000000005, 1.0000000000000002) )
+    }
+}
+

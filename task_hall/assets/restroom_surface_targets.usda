@@ -1,0 +1,318 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+)
+
+def "World"
+{
+    def "Interior"
+    {
+        def "Men"
+        {
+            def "Stalls"
+            {
+                def "Stall02"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    def "SquatPan" (
+                        instanceable = false
+                    )
+                    {
+                        def Xform "CleaningTarget"
+                        {
+                            custom rel cleaning:surface = </World/Interior/Men/Stalls/Stall02/SquatPan/Porcelain/PanAndFootPlatforms>
+
+                            def Xform "Dock"
+                            {
+                                double3 xformOp:translate = (-0.69, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Xform "Approach"
+                            {
+                                double3 xformOp:translate = (-2.35, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Camera "DetailCamera"
+                            {
+                                float2 clippingRange = (0.035, 100)
+                                float focalLength = 21
+                                matrix4d xformOp:transform = ( (-0.48803169132352986, -0.8728259094824669, 2.775557561562892e-17, 0), (0.5481974693043921, -0.30651901509492885, 0.7781552724447065, -0), (-0.6791940833901274, 0.3797644337235121, 0.6280719480811932, 0), (-0.9300000000000003, 0.52, 1.1200000000000003, 1.0000000000000002) )
+                                uniform token[] xformOpOrder = ["xformOp:transform"]
+                            }
+                        }
+                    }
+                }
+
+                def "Stall04"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    def "SquatPan" (
+                        instanceable = false
+                    )
+                    {
+                        def Xform "CleaningTarget"
+                        {
+                            custom rel cleaning:surface = </World/Interior/Men/Stalls/Stall04/SquatPan/Porcelain/PanAndFootPlatforms>
+
+                            def Xform "Dock"
+                            {
+                                double3 xformOp:translate = (-0.69, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Xform "Approach"
+                            {
+                                double3 xformOp:translate = (-2.35, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Camera "DetailCamera"
+                            {
+                                float2 clippingRange = (0.035, 100)
+                                float focalLength = 21
+                                matrix4d xformOp:transform = ( (-0.48803169132352986, -0.8728259094824669, 2.775557561562892e-17, 0), (0.5481974693043921, -0.30651901509492885, 0.7781552724447065, -0), (-0.6791940833901274, 0.3797644337235121, 0.6280719480811932, 0), (-0.9300000000000003, 0.52, 1.1200000000000003, 1.0000000000000002) )
+                                uniform token[] xformOpOrder = ["xformOp:transform"]
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Wash"
+            {
+                over "Basin01"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin02"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin03"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.84, 0, -0.7908)
+                        }
+                    }
+                }
+            }
+        }
+
+        def "Women"
+        {
+            def "Stalls"
+            {
+                def "Stall02"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    def "SquatPan" (
+                        instanceable = false
+                    )
+                    {
+                        def Xform "CleaningTarget"
+                        {
+                            custom rel cleaning:surface = </World/Interior/Women/Stalls/Stall02/SquatPan/Porcelain/PanAndFootPlatforms>
+
+                            def Xform "Dock"
+                            {
+                                double3 xformOp:translate = (-0.69, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Xform "Approach"
+                            {
+                                double3 xformOp:translate = (-2.35, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Camera "DetailCamera"
+                            {
+                                float2 clippingRange = (0.035, 100)
+                                float focalLength = 21
+                                matrix4d xformOp:transform = ( (-0.48803169132352986, -0.8728259094824669, 2.775557561562892e-17, 0), (0.5481974693043921, -0.30651901509492885, 0.7781552724447065, -0), (-0.6791940833901274, 0.3797644337235121, 0.6280719480811932, 0), (-0.9300000000000003, 0.52, 1.1200000000000003, 1.0000000000000002) )
+                                uniform token[] xformOpOrder = ["xformOp:transform"]
+                            }
+                        }
+                    }
+                }
+
+                def "Stall04"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    def "SquatPan" (
+                        instanceable = false
+                    )
+                    {
+                        def Xform "CleaningTarget"
+                        {
+                            custom rel cleaning:surface = </World/Interior/Women/Stalls/Stall04/SquatPan/Porcelain/PanAndFootPlatforms>
+
+                            def Xform "Dock"
+                            {
+                                double3 xformOp:translate = (-0.69, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Xform "Approach"
+                            {
+                                double3 xformOp:translate = (-2.35, 0, -0.004)
+                                uniform token[] xformOpOrder = ["xformOp:translate"]
+                            }
+
+                            def Camera "DetailCamera"
+                            {
+                                float2 clippingRange = (0.035, 100)
+                                float focalLength = 21
+                                matrix4d xformOp:transform = ( (-0.48803169132352986, -0.8728259094824669, 2.775557561562892e-17, 0), (0.5481974693043921, -0.30651901509492885, 0.7781552724447065, -0), (-0.6791940833901274, 0.3797644337235121, 0.6280719480811932, 0), (-0.9300000000000003, 0.52, 1.1200000000000003, 1.0000000000000002) )
+                                uniform token[] xformOpOrder = ["xformOp:transform"]
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Wash"
+            {
+                over "Basin01"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin02"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0, -0.7908)
+                        }
+                    }
+                }
+
+                over "Basin03"
+                {
+                    over "CleaningTarget"
+                    {
+                        over "Dock"
+                        {
+                            double3 xformOp:translate = (-0.57, 0, -0.7908)
+                        }
+
+                        over "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0, -0.7908)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    def "CleaningTargets"
+    {
+        def "Men"
+        {
+            def Scope "Squat02" (
+                displayName = "男厕 02 号蹲便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Stalls/Stall02/SquatPan>
+                custom rel cleaning:target = </World/Interior/Men/Stalls/Stall02/SquatPan/CleaningTarget>
+            }
+
+            def Scope "Squat04" (
+                displayName = "男厕 04 号蹲便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Stalls/Stall04/SquatPan>
+                custom rel cleaning:target = </World/Interior/Men/Stalls/Stall04/SquatPan/CleaningTarget>
+            }
+        }
+
+        def "Women"
+        {
+            def Scope "Squat02" (
+                displayName = "女厕 02 号蹲便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Stalls/Stall02/SquatPan>
+                custom rel cleaning:target = </World/Interior/Women/Stalls/Stall02/SquatPan/CleaningTarget>
+            }
+
+            def Scope "Squat04" (
+                displayName = "女厕 04 号蹲便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Stalls/Stall04/SquatPan>
+                custom rel cleaning:target = </World/Interior/Women/Stalls/Stall04/SquatPan/CleaningTarget>
+            }
+        }
+    }
+}
+

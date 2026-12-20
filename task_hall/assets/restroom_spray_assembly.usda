@@ -1,0 +1,297 @@
+#usda 1.0
+(
+    doc = "Chassis-mounted reservoir and wrist sprayer adapted from an Innerscene CC0 model."
+)
+
+over "World"
+{
+    over "Robot"
+    {
+        over "Base"
+        {
+            over "chassis"
+            {
+                def Xform "WaterTank" (
+                    displayName = "车载低位水箱"
+                )
+                {
+                    custom bool spray:running = 0
+                    double3 xformOp:translate = (-0.137, -0.177, 0.2435)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Mesh "Reservoir" (
+                        displayName = "并排安装的低位储水箱"
+                    )
+                    {
+                        float3[] extent = [(-0.07, -0.039, 0.008), (0.07, 0.039, 0.114)]
+                        int[] faceVertexCounts = [8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8]
+                        int[] faceVertexIndices = [
+                            7, 6, 5, 4, 3, 2, 1, 0,
+                            0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11,
+                            4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15,
+                            8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19,
+                            12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23,
+                            16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27,
+                            20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31,
+                            24, 25, 26, 27, 28, 29, 30, 31
+                        ]
+                        point3f[] points = [
+                            (-0.058, -0.034, 0.008), (0.058, -0.034, 0.008), (0.065, -0.027, 0.008), (0.065, 0.027, 0.008),
+                            (0.058, 0.034, 0.008), (-0.058, 0.034, 0.008), (-0.065, 0.027, 0.008), (-0.065, -0.027, 0.008),
+                            (-0.061, -0.039, 0.014), (0.061, -0.039, 0.014), (0.07, -0.03, 0.014), (0.07, 0.03, 0.014),
+                            (0.061, 0.039, 0.014), (-0.061, 0.039, 0.014), (-0.07, 0.03, 0.014), (-0.07, -0.03, 0.014),
+                            (-0.061, -0.039, 0.108), (0.061, -0.039, 0.108), (0.07, -0.03, 0.108), (0.07, 0.03, 0.108),
+                            (0.061, 0.039, 0.108), (-0.061, 0.039, 0.108), (-0.07, 0.03, 0.108), (-0.07, -0.03, 0.108),
+                            (-0.058, -0.034, 0.114), (0.058, -0.034, 0.114), (0.065, -0.027, 0.114), (0.065, 0.027, 0.114),
+                            (0.058, 0.034, 0.114), (-0.058, 0.034, 0.114), (-0.065, 0.027, 0.114), (-0.065, -0.027, 0.114)
+                        ]
+                        color3f[] primvars:displayColor = [(0.26, 0.40, 0.33)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Cube "TankMount" (
+                        displayName = "水箱托座"
+                    )
+                    {
+                        color3f[] primvars:displayColor = [(0.16, 0.2, 0.22)]
+                        double size = 1
+                        float3 xformOp:scale = (0.148, 0.086, 0.008)
+                        double3 xformOp:translate = (0, 0, 0.004)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "MountScrewLeft"
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.003
+                        color3f[] primvars:displayColor = [(0.43, 0.48, 0.5)]
+                        double radius = 0.003
+                        double3 xformOp:translate = (0, -0.04, 0.0095)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cylinder "MountScrewRight"
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.003
+                        color3f[] primvars:displayColor = [(0.43, 0.48, 0.5)]
+                        double radius = 0.003
+                        double3 xformOp:translate = (0.061, -0.04, 0.0095)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cube "LevelWindow" (
+                        displayName = "水箱液位窗"
+                    )
+                    {
+                        double size = 1
+                        color3f[] primvars:displayColor = [(0.53, 0.64, 0.56)]
+                        float3 xformOp:scale = (0.012, 0.0016, 0.066)
+                        double3 xformOp:translate = (0.034, -0.039, 0.063)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "VisibleWaterLevel"
+                    {
+                        double size = 1
+                        color3f[] primvars:displayColor = [(0.14, 0.36, 0.30)]
+                        float3 xformOp:scale = (0.008, 0.001, 0.036)
+                        double3 xformOp:translate = (0.034, -0.0397, 0.049)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "FillNeck"
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        double radius = 0.011
+                        color3f[] primvars:displayColor = [(0.21, 0.32, 0.27)]
+                        double3 xformOp:translate = (-0.051, -0.013, 0.118)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cylinder "FillCap" (
+                        displayName = "水箱加水旋盖"
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.010
+                        double radius = 0.014
+                        float physxCollision:contactOffset = 0.0015
+                        color3f[] primvars:displayColor = [(0.12, 0.17, 0.15)]
+                        double3 xformOp:translate = (-0.051, -0.013, 0.126)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cube "FillCapGrip"
+                    {
+                        double size = 1
+                        color3f[] primvars:displayColor = [(0.16, 0.22, 0.19)]
+                        float3 xformOp:scale = (0.020, 0.007, 0.003)
+                        double3 xformOp:translate = (-0.051, -0.013, 0.132)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "TankFitting" (
+                        displayName = "水箱快插接头"
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.012
+                        color3f[] primvars:displayColor = [(0.46, 0.35, 0.15)]
+                        float physxCollision:contactOffset = 0.0015
+                        double radius = 0.006
+                        double3 xformOp:translate = (0.039, 0.028, 0.12)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Xform "TankPort" (
+                        displayName = "水箱软管起点"
+                    )
+                    {
+                        double3 xformOp:translate = (0.039, 0.028, 0.126)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cube "TankCollider" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        float physxCollision:contactOffset = 0.0015
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.14, 0.078, 0.106)
+                        double3 xformOp:translate = (0, 0, 0.061)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "WaterSupplyGuide" (
+                    displayName = "托盘前缘供水管卡"
+                )
+                {
+                    double3 xformOp:translate = (-0.126, -0.093, 0.553)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Cube "Bracket"
+                    {
+                        double size = 1
+                        color3f[] primvars:displayColor = [(0.27, 0.32, 0.33)]
+                        float3 xformOp:scale = (0.025, 0.021, 0.011)
+                        double3 xformOp:translate = (-0.013, 0, -0.006)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "Sleeve"
+                    {
+                        double height = 0.014
+                        double radius = 0.007
+                        color3f[] primvars:displayColor = [(0.16, 0.28, 0.22)]
+                        float3 xformOp:rotateXYZ = (-19, -22, 0)
+                        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+                    }
+                }
+
+                def BasisCurves "WaterSupplyHose" (
+                    displayName = "水箱至喷头的供水软管"
+                )
+                {
+                    uniform token basis = "catmullRom"
+                    int[] curveVertexCounts = [10]
+                    float3[] extent = [(-0.384, -0.153, 0.3405), (-0.094, 0.082, 0.673)]
+                    point3f[] points = [(-0.098, -0.149, 0.3445), (-0.098, -0.149, 0.3695), (-0.098, -0.149, 0.4095), (-0.1, -0.122, 0.5), (-0.126, -0.093, 0.553), (-0.151, -0.079, 0.621), (-0.38, 0.01, 0.661), (-0.3175, 0.078, 0.669), (-0.2855, 0.078, 0.669), (-0.2605, 0.078, 0.669)]
+                    color3f[] primvars:displayColor = [(0.09, 0.22, 0.15)]
+                    uniform token type = "cubic"
+                    float[] widths = [0.008] (
+                        interpolation = "constant"
+                    )
+                }
+            }
+        }
+
+        over "DetachableTools"
+        {
+            over "ToiletCloth" (
+                displayName = "腕部快换喷水喷头"
+            )
+            {
+                over "Holder"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "OffsetStem"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "WorkingFace"
+                {
+                    token visibility = "invisible"
+                }
+
+                def Xform "SprayWand" (
+                    displayName = "裁剪适配的喷杆与握套"
+                    prepend references = @./innerscene_sprayer_parts.usdc@</Wand>
+                )
+                {
+                }
+
+                def Cylinder "SprayCrown" (
+                    displayName = "喷口锁紧帽"
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.0143
+                    color3f[] primvars:displayColor = [(0.44, 0.36, 0.19)]
+                    double radius = 0.008
+                    double3 xformOp:translate = (0, 0, 0.0894)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "SpraySlot" (
+                    displayName = "喷口"
+                )
+                {
+                    color3f[] primvars:displayColor = [(0.021, 0.026, 0.029)]
+                    double size = 1
+                    float3 xformOp:scale = (0.005, 0.0011, 0.0005)
+                    double3 xformOp:translate = (0, 0, 0.097333)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "SprayFitting" (
+                    displayName = "喷杆快插接头"
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.009
+                    color3f[] primvars:displayColor = [(0.46, 0.35, 0.15)]
+                    double radius = 0.005
+                    double3 xformOp:translate = (-0.011, 0, 0.056)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Xform "SprayPort" (
+                    displayName = "喷杆软管终点"
+                )
+                {
+                    float xformOp:rotateY = -90
+                    double3 xformOp:translate = (-0.0155, 0, 0.056)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+                }
+
+                def Xform "SprayOutlet" (
+                    displayName = "喷流原点"
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.097583)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+    }
+}
+

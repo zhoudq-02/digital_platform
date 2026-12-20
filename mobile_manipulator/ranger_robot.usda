@@ -1,0 +1,199 @@
+#usda 1.0
+(
+    defaultPrim = "MobileManipulator"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./assets/ranger_sensors.usdc@, @./robot.usda@]
+)
+
+over "MobileManipulator" (
+    displayName = "RANGER AIR · NOVA5 · AG-105-145"
+)
+{
+    over "Base" (
+        references = @./assets/ranger_air.usdc@
+    )
+    {
+        over "chassis"
+        {
+            over "BodyEnclosure" (active = false) {}
+            over "BrandMarks" (active = false) {}
+            over "ArmAdapterPlate"
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.05, 0, 0.2195, 1) )
+            }
+            over "FrontRGB"
+            {
+                double3 xformOp:translate = (0.24065, 0.01025, 0.2858)
+            }
+            def Xform "SensorFrame"
+            {
+                double3 xformOp:translate = (-0.022, 0, 0)
+                float3 xformOp:scale = (0.85, 0.82, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                def Mesh "DepthCamera" (
+                    prepend references = @./assets/r680.usdc@</Base/chassis/visual/depth_camera>
+                    prepend apiSchemas = ["PhysicsCollisionAPI","PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "convexHull"
+                }
+                def Mesh "Mount" (
+                    prepend references = @./assets/r680.usdc@</Base/chassis/visual/camera_mount>
+                ) {}
+                def Cube "Post" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    double size = 1
+                    double3 xformOp:translate = (0.26, 0, 0.236)
+                    float3 xformOp:scale = (0.032, 0.038, 0.04)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    color3f[] primvars:displayColor = [(0.1, 0.12, 0.13)]
+                }
+            }
+        }
+    }
+    over "Arm"
+    {
+        double3 xformOp:translate:mount = (0.05, 0, 0.246)
+
+        # Compact driving pose, including rigid transforms before Play.
+        over "Joints"
+        {
+            over "joint1"
+            {
+                float state:angular:physics:position = 0
+                float state:angular:physics:velocity = 0
+            }
+
+            over "joint2"
+            {
+                float state:angular:physics:position = 50
+                float drive:angular:physics:targetPosition = 50
+                float state:angular:physics:velocity = 0
+            }
+
+            over "joint3"
+            {
+                float state:angular:physics:position = -125
+                float drive:angular:physics:targetPosition = -125
+                float state:angular:physics:velocity = 0
+            }
+
+            over "joint4"
+            {
+                float state:angular:physics:position = -19
+                float drive:angular:physics:targetPosition = -19
+                float state:angular:physics:velocity = 0
+            }
+
+            over "joint5"
+            {
+                float state:angular:physics:position = 85
+                float drive:angular:physics:targetPosition = 85
+                float state:angular:physics:velocity = 0
+            }
+
+            over "joint6"
+            {
+                float state:angular:physics:position = 0
+                float state:angular:physics:velocity = 0
+            }
+        }
+
+        over "Link1"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0.23999999463558197)
+        }
+
+        over "Link2"
+        {
+            quatf xformOp:orient = (0.66013885, 0.6601373, 0.2534144, -0.25340998)
+            double3 xformOp:translate = (0, 0, 0.23999999463558197)
+        }
+
+        over "Link3"
+        {
+            quatf xformOp:orient = (0.080040775, 0.080036186, 0.7025627, -0.702562)
+            double3 xformOp:translate = (-0.3064176405382474, -0.0000020681728635519045, 0.49711520931646563)
+        }
+
+        over "Link4"
+        {
+            quatf xformOp:orient = (0.51714355, 0.5171468, -0.48224398, 0.48224726)
+            double3 xformOp:translate = (0.012338804510946322, -0.1349995277152207, 0.5825252864485643)
+        }
+
+        over "Link5"
+        {
+            quatf xformOp:orient = (-0.4607541, 0.53921294, -0.4940928, 0.5028194)
+            double3 xformOp:translate = (0.1320464869619483, -0.13499874126320738, 0.5741544968883492)
+        }
+
+        over "Link6"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.1259085530490473, -0.14269705310915023, 0.48637695582098456)
+        }
+
+        over "gripper_base_link"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.12521361362276703, -0.14356861276861915, 0.47643927787521745)
+        }
+
+        over "gripper_finger1_knuckle_link"
+        {
+            quatf xformOp:orient = (0.006169359, 0.7049234, 0.7070834, -0.0554801)
+            double3 xformOp:translate = (0.1177595462738219, -0.13685582791430115, 0.3698479296382958)
+        }
+
+        over "gripper_finger1_finger_link"
+        {
+            quatf xformOp:orient = (0.006169359, 0.7049234, 0.7070834, -0.0554801)
+            double3 xformOp:translate = (0.11754791498734346, -0.09998045463912142, 0.36682688018514625)
+        }
+
+        over "gripper_finger2_knuckle_link"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.11795442311342803, -0.1687340591409072, 0.37263010399573654)
+        }
+
+        over "gripper_finger2_finger_link"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.11819343226601228, -0.20557509644843758, 0.3760426582464069)
+        }
+
+        over "gripper_finger1_inner_knuckle_link"
+        {
+            quatf xformOp:orient = (0.006169359, 0.7049234, 0.7070834, -0.0554801)
+            double3 xformOp:translate = (0.1177595462738219, -0.13685582791430115, 0.3698479296382958)
+        }
+
+        over "gripper_finger1_finger_tip_link"
+        {
+            quatf xformOp:orient = (0.006169359, 0.7049234, 0.7070834, -0.0554801)
+            double3 xformOp:translate = (0.11182415878881402, -0.1524361691652959, 0.2849703446622054)
+        }
+
+        over "gripper_finger2_inner_knuckle_link"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.11795442311342803, -0.1687340591409072, 0.37263010399573654)
+        }
+
+        over "gripper_finger2_finger_tip_link"
+        {
+            quatf xformOp:orient = (0.055480104, 0.7070834, -0.7049234, 0.006169358)
+            double3 xformOp:translate = (0.11192031293522911, -0.16816528771996125, 0.286343104378783)
+        }
+    }
+    over "ArmMount"
+    {
+        point3f physics:localPos0 = (0.05, 0, 0.2255)
+    }
+}

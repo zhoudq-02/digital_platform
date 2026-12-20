@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    defaultPrim = "MobileManipulator"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "MobileManipulator" (
+    displayName = "R680 · NOVA5 · AG-105-145"
+)
+{
+    def Xform "Base" (
+        prepend references = @./assets/r680.usdc@
+    )
+    {
+        over "chassis" (
+            prepend apiSchemas = ["PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+        )
+        {
+            bool physxArticulation:enabledSelfCollisions = 0
+            int physxArticulation:solverPositionIterationCount = 32
+            int physxArticulation:solverVelocityIterationCount = 8
+
+            over "visual"
+            {
+                over "body_shell"
+                {
+                    color3f[] primvars:displayColor = [(0.066, 0.073, 0.080)] (
+                        interpolation = "constant"
+                    )
+                }
+
+                over "deck_extrusion"
+                {
+                    color3f[] primvars:displayColor = [(0.042, 0.049, 0.056)] (
+                        interpolation = "constant"
+                    )
+                }
+
+                over "top_rails"
+                {
+                    color3f[] primvars:displayColor = [(0.10, 0.112, 0.124)] (
+                        interpolation = "constant"
+                    )
+                }
+            }
+
+            def Xform "BodyEnclosure" (
+                prepend references = @./assets/r680_body_enclosure.usda@
+            )
+            {
+            }
+
+            def Xform "BrandMarks" (
+                prepend references = @./assets/r680_brand_marks.usda@
+            )
+            {
+            }
+
+            # Chassis +X is forward and +Z is up. The optical centre uses the middle CAD window.
+            def Camera "FrontRGB" (
+                documentation = "Forward operator view at the centre camera window in the chassis CAD. Ideal pinhole optics for visualization."
+            )
+            {
+                float focalLength = 17.14
+                float horizontalAperture = 24
+                float verticalAperture = 18
+                float2 clippingRange = (0.01, 100)
+                double3 xformOp:translate = (0.309, 0.0125, 0.2858)
+                quatd xformOp:orient = (0.5, 0.5, -0.5, -0.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "ArmAdapterPlate" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.012
+                color3f[] primvars:displayColor = [(0.14, 0.16, 0.18)]
+                double radius = 0.08
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.1, 0, 0.2195, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+
+    def Xform "Arm" (
+        prepend references = @./assets/nova5_ag105.usdc@
+    )
+    {
+        double3 xformOp:translate:mount = (0.1, 0, 0.246)
+        uniform token[] xformOpOrder = ["xformOp:translate:mount"]
+
+        # Nominal coaxial adapter used by the real-robot workbench model.
+        over "Link6"
+        {
+            def Cylinder "ToolAdapter" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                displayName = "夹爪法兰转接板"
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.01
+                double radius = 0.027
+                double3 xformOp:translate = (0, 0, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                color3f[] primvars:displayColor = [(0.48, 0.51, 0.55)]
+            }
+        }
+
+        # Use the CAD contact plane and the midpoint of the 33 mm gripping segment.
+        over "gripper_finger1_finger_tip_link"
+        {
+            over "PadCenter"
+            {
+                double3 xformOp:translate = (-0.0075, 0, 0.0235)
+            }
+        }
+
+        over "gripper_finger2_finger_tip_link"
+        {
+            over "PadCenter"
+            {
+                double3 xformOp:translate = (-0.0075, 0, 0.0235)
+            }
+        }
+
+        # Wrist camera, its calibrated clearance and both bracket plates share this body.
+        over "gripper_base_link" (
+            prepend references = @./assets/ihawk100r.usdc@
+        )
+        {
+        }
+    }
+
+    def PhysicsFixedJoint "ArmMount"
+    {
+        rel physics:body0 = </MobileManipulator/Base/chassis>
+        rel physics:body1 = </MobileManipulator/Arm/base_link>
+        point3f physics:localPos0 = (0.1, 0, 0.2255)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (1, 0, 0, 0)
+        quatf physics:localRot1 = (1, 0, 0, 0)
+    }
+}
+

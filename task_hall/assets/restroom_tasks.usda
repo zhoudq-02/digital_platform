@@ -1,0 +1,1974 @@
+#usda 1.0
+
+class "RestroomTemplates"
+{
+    class "Toilet"
+    {
+        def Xform "WipePath"
+        {
+            custom point3f[] cleaning:waypoints = [(-0.036, 1.5553e-17, 0.471), (-0.0317879, -0.0282602, 0.471), (-0.0193628, -0.0551032, 0.471), (0.000652311, -0.0791832, 0.471), (0.0272537, -0.0992926, 0.471), (0.0591075, -0.114423, 0.471), (0.0946165, -0.123816, 0.471), (0.132, -0.127, 0.471), (0.169384, -0.123816, 0.471), (0.204892, -0.114423, 0.471), (0.236746, -0.0992926, 0.471), (0.263348, -0.0791832, 0.471), (0.283363, -0.0551032, 0.471), (0.295788, -0.0282602, 0.471), (0.3, -3.1106e-17, 0.471), (0.295788, 0.0282602, 0.471), (0.283363, 0.0551032, 0.471), (0.263348, 0.0791832, 0.471), (0.236746, 0.0992926, 0.471), (0.204892, 0.114423, 0.471), (0.169384, 0.123816, 0.471), (0.132, 0.127, 0.471), (0.0946165, 0.123816, 0.471), (0.0591075, 0.114423, 0.471), (0.0272537, 0.0992926, 0.471), (0.000652311, 0.0791832, 0.471), (-0.0193628, 0.0551032, 0.471), (-0.0317879, 0.0282602, 0.471), (-0.036, 4.6659e-17, 0.471)]
+        }
+
+        def Xform "Soil"
+        {
+            def Xform "Patch00"
+            {
+                double3 xformOp:translate = (-0.035999998450279236, 1.555300060180175e-17, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010542023, 0, 0), (0.0077223987, 0.0038176032, 0), (0.0033390897, 0.005624297, 0), (-0.0012671215, 0.006779249, 0), (-0.004602134, 0.004085497, 0), (-0.009755488, 0.0022034382, 0), (-0.0077304156, -0.0017460422, 0), (-0.0078528095, -0.0069712508, 0), (-0.0013664126, -0.007310468, 0), (0.005134827, -0.008649003, 0), (0.0083716065, -0.0041385423, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch01"
+            {
+                double3 xformOp:translate = (-0.01936279982328415, -0.055103201419115067, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.011976404, 0, 0), (0.0068660867, 0.0033942815, 0), (0.004317061, 0.0072715734, 0), (-0.0009737191, 0.0052095116, 0), (-0.006033982, 0.005356605, 0), (-0.007271327, 0.0016423494, 0), (-0.009104547, -0.0020564126, 0), (-0.0065592933, -0.0058229445, 0), (-0.0014592803, -0.007807321, 0), (0.004997341, -0.008417423, 0), (0.008300118, -0.0041032014, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch02"
+            {
+                double3 xformOp:translate = (0.02725370042026043, -0.09929259866476059, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010152216, 0, 0), (0.008867523, 0.0043837004, 0), (0.0039258753, 0.0066126673, 0), (-0.0011392798, 0.0060952813, 0), (-0.0059222826, 0.005257445, 0), (-0.00661246, 0.0014935334, 0), (-0.009698832, -0.0021906416, 0), (-0.005175438, -0.004594441, 0), (-0.0016860894, -0.0090207765, 0), (0.003986562, -0.0067148875, 0), (0.010330869, -0.0051071127, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch03"
+            {
+                double3 xformOp:translate = (0.09461650252342224, -0.12381599843502045, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009829278, 0, 0), (0.010206015, 0.0050453907, 0), (0.0034437776, 0.005800632, 0), (-0.0014924087, 0.007984562, 0), (-0.0045693163, 0.0040563634, 0), (-0.008743265, 0.0019748108, 0), (-0.0073097167, -0.0016510204, 0), (-0.0060429615, -0.0053645764, 0), (-0.0014253894, -0.007626001, 0), (0.0041647693, -0.0070150555, 0), (0.010183182, -0.0050341026, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch04"
+            {
+                double3 xformOp:translate = (0.16938400268554688, -0.12381599843502045, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012179286, 0, 0), (0.008705864, 0.0043037836, 0), (0.0043753595, 0.00736977, 0), (-0.0013836864, 0.0074028852, 0), (-0.005229263, 0.004642224, 0), (-0.008816117, 0.001991266, 0), (-0.006502227, -0.0014686355, 0), (-0.0065786047, -0.0058400882, 0), (-0.001104725, -0.005910408, 0), (0.00485475, -0.008177246, 0), (0.008068981, -0.0039889375, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch05"
+            {
+                double3 xformOp:translate = (0.23674599826335907, -0.09929259866476059, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012160487, 0, 0), (0.008236018, 0.0040715137, 0), (0.0050963312, 0.00858416, 0), (-0.0011994643, 0.0064172754, 0), (-0.0069250027, 0.0061475993, 0), (-0.00684456, 0.0015459572, 0), (-0.008649745, -0.001953688, 0), (-0.005025338, -0.0044611916, 0), (-0.001276559, -0.006829741, 0), (0.00415918, -0.0070056417, 0), (0.008239128, -0.0040730503, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch06"
+            {
+                double3 xformOp:translate = (0.28336301445961, -0.055103201419115067, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009586511, 0, 0), (0.010144137, 0.005014801, 0), (0.004378152, 0.007374474, 0), (-0.0014967286, 0.0080076745, 0), (-0.006544809, 0.005810086, 0), (-0.0076547908, 0.0017289611, 0), (-0.008958535, -0.0020234333, 0), (-0.0043770084, -0.0038856438, 0), (-0.0014203584, -0.007599084, 0), (0.0031721792, -0.0053431564, 0), (0.009682448, -0.004786562, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch07"
+            {
+                double3 xformOp:translate = (0.30000001192092896, -3.11060012036035e-17, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009560599, 0, 0), (0.010260341, 0.005072247, 0), (0.0040500234, 0.00682178, 0), (-0.0017623905, 0.009428997, 0), (-0.0056157405, 0.0049853153, 0), (-0.010224131, 0.002309289, 0), (-0.00701268, -0.0015839298, 0), (-0.0058429823, -0.005187047, 0), (-0.0011021816, -0.0058968016, 0), (0.003621268, -0.0060995934, 0), (0.008417136, -0.00416105, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch08"
+            {
+                double3 xformOp:translate = (0.28336301445961, 0.055103201419115067, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.011318106, 0, 0), (0.008060324, 0.0039846585, 0), (0.004951111, 0.008339554, 0), (-0.0015259545, 0.008164036, 0), (-0.0068724323, 0.0061009307, 0), (-0.009847127, 0.0022241364, 0), (-0.0076599387, -0.0017301238, 0), (-0.0062131374, -0.005515648, 0), (-0.0009412369, -0.005035728, 0), (0.0041178335, -0.0069359983, 0), (0.0063304245, -0.0031294746, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch09"
+            {
+                double3 xformOp:translate = (0.23674599826335907, 0.09929259866476059, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009995919, 0, 0), (0.00784684, 0.003879121, 0), (0.005073266, 0.00854531, 0), (-0.0013814629, 0.007390989, 0), (-0.008171416, 0.00725409, 0), (-0.008376849, 0.0018920498, 0), (-0.0102943955, -0.0023251595, 0), (-0.004912657, -0.0043611606, 0), (-0.0012574631, -0.0067275753, 0), (0.0032527396, -0.005478851, 0), (0.00712677, -0.0035231514, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch10"
+            {
+                double3 xformOp:translate = (0.16938400268554688, 0.12381599843502045, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.007429888, 0, 0), (0.009349419, 0.004621928, 0), (0.0039780666, 0.0067005777, 0), (-0.0016737202, 0.0089545995, 0), (-0.007135857, 0.006334783, 0), (-0.010041144, 0.0022679584, 0), (-0.010100167, -0.0022812898, 0), (-0.005239754, -0.004651537, 0), (-0.0013719288, -0.0073399805, 0), (0.002728003, -0.004594995, 0), (0.008280369, -0.0040934384, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch11"
+            {
+                double3 xformOp:translate = (0.09461650252342224, 0.12381599843502045, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.0082349945, 0, 0), (0.008398713, 0.004151942, 0), (0.0037788418, 0.0063650073, 0), (-0.001737449, 0.009295556, 0), (-0.0063284, 0.0056179715, 0), (-0.012041991, 0.0027198826, 0), (-0.008531906, -0.001927072, 0), (-0.0070684813, -0.006274971, 0), (-0.0010974354, -0.0058714086, 0), (0.0036371532, -0.00612635, 0), (0.0066707553, -0.0032977185, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch12"
+            {
+                double3 xformOp:translate = (0.02725370042026043, 0.09929259866476059, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009771895, 0, 0), (0.006184577, 0.0030573742, 0), (0.004527129, 0.007625407, 0), (-0.0013620927, 0.007287356, 0), (-0.0075873607, 0.0067356005, 0), (-0.010612949, 0.00239711, 0), (-0.010006446, -0.0022601213, 0), (-0.0070615774, -0.006268842, 0), (-0.0011430444, -0.006115422, 0), (0.0040680273, -0.0068521053, 0), (0.005504945, -0.0027213949, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch13"
+            {
+                double3 xformOp:translate = (-0.01936279982328415, 0.055103201419115067, 0.4716499859333038)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.008042263, 0, 0), (0.006737782, 0.0033308535, 0), (0.004141086, 0.006975164, 0), (-0.0012622415, 0.00675314, 0), (-0.007979106, 0.0070833685, 0), (-0.009229945, 0.0020847358, 0), (-0.012089601, -0.0027306362, 0), (-0.0059323953, -0.0052664224, 0), (-0.0015440955, -0.008261092, 0), (0.0032965557, -0.005552654, 0), (0.0073038773, -0.0036107055, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+        }
+    }
+
+    class "Vanity"
+    {
+        def Xform "WipePath"
+        {
+            custom point3f[] cleaning:waypoints = [(-0.15, 0.225, -0.0008), (0.04, 0.225, -0.0008), (0.04, 0.275, -0.0008), (-0.15, 0.275, -0.0008), (-0.15, 0.325, -0.0008), (0.04, 0.325, -0.0008), (0.04, 0.375, -0.0008), (-0.15, 0.375, -0.0008)]
+        }
+
+        def Xform "Soil"
+        {
+            def Xform "Patch00"
+            {
+                double3 xformOp:translate = (-0.15, 0.225, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010542023, 0, 0), (0.0077223987, 0.0038176032, 0), (0.0033390897, 0.005624297, 0), (-0.0012671215, 0.006779249, 0), (-0.004602134, 0.004085497, 0), (-0.009755488, 0.0022034382, 0), (-0.0077304156, -0.0017460422, 0), (-0.0078528095, -0.0069712508, 0), (-0.0013664126, -0.007310468, 0), (0.005134827, -0.008649003, 0), (0.0083716065, -0.0041385423, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch01"
+            {
+                double3 xformOp:translate = (0.04, 0.225, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.011976404, 0, 0), (0.0068660867, 0.0033942815, 0), (0.004317061, 0.0072715734, 0), (-0.0009737191, 0.0052095116, 0), (-0.006033982, 0.005356605, 0), (-0.007271327, 0.0016423494, 0), (-0.009104547, -0.0020564126, 0), (-0.0065592933, -0.0058229445, 0), (-0.0014592803, -0.007807321, 0), (0.004997341, -0.008417423, 0), (0.008300118, -0.0041032014, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch02"
+            {
+                double3 xformOp:translate = (0.04, 0.275, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010152216, 0, 0), (0.008867523, 0.0043837004, 0), (0.0039258753, 0.0066126673, 0), (-0.0011392798, 0.0060952813, 0), (-0.0059222826, 0.005257445, 0), (-0.00661246, 0.0014935334, 0), (-0.009698832, -0.0021906416, 0), (-0.005175438, -0.004594441, 0), (-0.0016860894, -0.0090207765, 0), (0.003986562, -0.0067148875, 0), (0.010330869, -0.0051071127, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch03"
+            {
+                double3 xformOp:translate = (-0.15, 0.275, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009829278, 0, 0), (0.010206015, 0.0050453907, 0), (0.0034437776, 0.005800632, 0), (-0.0014924087, 0.007984562, 0), (-0.0045693163, 0.0040563634, 0), (-0.008743265, 0.0019748108, 0), (-0.0073097167, -0.0016510204, 0), (-0.0060429615, -0.0053645764, 0), (-0.0014253894, -0.007626001, 0), (0.0041647693, -0.0070150555, 0), (0.010183182, -0.0050341026, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch04"
+            {
+                double3 xformOp:translate = (-0.15, 0.325, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012179286, 0, 0), (0.008705864, 0.0043037836, 0), (0.0043753595, 0.00736977, 0), (-0.0013836864, 0.0074028852, 0), (-0.005229263, 0.004642224, 0), (-0.008816117, 0.001991266, 0), (-0.006502227, -0.0014686355, 0), (-0.0065786047, -0.0058400882, 0), (-0.001104725, -0.005910408, 0), (0.00485475, -0.008177246, 0), (0.008068981, -0.0039889375, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch05"
+            {
+                double3 xformOp:translate = (0.04, 0.325, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012160487, 0, 0), (0.008236018, 0.0040715137, 0), (0.0050963312, 0.00858416, 0), (-0.0011994643, 0.0064172754, 0), (-0.0069250027, 0.0061475993, 0), (-0.00684456, 0.0015459572, 0), (-0.008649745, -0.001953688, 0), (-0.005025338, -0.0044611916, 0), (-0.001276559, -0.006829741, 0), (0.00415918, -0.0070056417, 0), (0.008239128, -0.0040730503, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch06"
+            {
+                double3 xformOp:translate = (0.04, 0.375, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009586511, 0, 0), (0.010144137, 0.005014801, 0), (0.004378152, 0.007374474, 0), (-0.0014967286, 0.0080076745, 0), (-0.006544809, 0.005810086, 0), (-0.0076547908, 0.0017289611, 0), (-0.008958535, -0.0020234333, 0), (-0.0043770084, -0.0038856438, 0), (-0.0014203584, -0.007599084, 0), (0.0031721792, -0.0053431564, 0), (0.009682448, -0.004786562, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch07"
+            {
+                double3 xformOp:translate = (-0.15, 0.375, -0.00015000000000000007)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009560599, 0, 0), (0.010260341, 0.005072247, 0), (0.0040500234, 0.00682178, 0), (-0.0017623905, 0.009428997, 0), (-0.0056157405, 0.0049853153, 0), (-0.010224131, 0.002309289, 0), (-0.00701268, -0.0015839298, 0), (-0.0058429823, -0.005187047, 0), (-0.0011021816, -0.0058968016, 0), (0.003621268, -0.0060995934, 0), (0.008417136, -0.00416105, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+        }
+    }
+
+    class "Urinal"
+    {
+        def Xform "WipePath"
+        {
+            custom point3f[] cleaning:waypoints = [(-0.29250294, 0.12212965, 0.57767516), (-0.30078772, 0.10897952, 0.5753049), (-0.30809996, 0.095, 0.57376015), (-0.314384, 0.08029747, 0.57283056), (-0.31959206, 0.06498383, 0.5723293), (-0.32368442, 0.04917562, 0.57209927), (-0.32663, 0.032993153, 0.5720182), (-0.32840636, 0.016559592, 0.572001), (-0.329, 2.326829e-17, 0.572), (-0.32840636, -0.016559592, 0.572001), (-0.32663, -0.032993153, 0.5720182), (-0.32368442, -0.04917562, 0.57209927), (-0.31959206, -0.06498383, 0.5723293), (-0.314384, -0.08029747, 0.57283056), (-0.30809996, -0.095, 0.57376015), (-0.30078772, -0.10897952, 0.5753049), (-0.29250294, -0.12212965, 0.57767516), (-0.30078772, -0.10897952, 0.5753049), (-0.30809996, -0.095, 0.57376015), (-0.314384, -0.08029747, 0.57283056), (-0.31959206, -0.06498383, 0.5723293), (-0.32368442, -0.04917562, 0.57209927), (-0.32663, -0.032993153, 0.5720182), (-0.32840636, -0.016559592, 0.572001), (-0.329, 2.326829e-17, 0.572), (-0.32840636, 0.016559592, 0.572001), (-0.32663, 0.032993153, 0.5720182), (-0.32368442, 0.04917562, 0.57209927), (-0.31959206, 0.06498383, 0.5723293), (-0.314384, 0.08029747, 0.57283056), (-0.30809996, 0.095, 0.57376015), (-0.30078772, 0.10897952, 0.5753049), (-0.29250294, 0.12212965, 0.57767516)]
+        }
+
+        def Xform "Soil"
+        {
+            def Xform "Patch00"
+            {
+                double3 xformOp:translate = (-0.2925029397010803, 0.1221296489238739, 0.5783251637458802)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010542023, 0, 0), (0.0077223987, 0.0038176032, 0), (0.0033390897, 0.005624297, 0), (-0.0012671215, 0.006779249, 0), (-0.004602134, 0.004085497, 0), (-0.009755488, 0.0022034382, 0), (-0.0077304156, -0.0017460422, 0), (-0.0078528095, -0.0069712508, 0), (-0.0013664126, -0.007310468, 0), (0.005134827, -0.008649003, 0), (0.0083716065, -0.0041385423, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch01"
+            {
+                double3 xformOp:translate = (-0.3080999553203583, 0.0949999988079071, 0.5744101518630982)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.011976404, 0, 0), (0.0068660867, 0.0033942815, 0), (0.004317061, 0.0072715734, 0), (-0.0009737191, 0.0052095116, 0), (-0.006033982, 0.005356605, 0), (-0.007271327, 0.0016423494, 0), (-0.009104547, -0.0020564126, 0), (-0.0065592933, -0.0058229445, 0), (-0.0014592803, -0.007807321, 0), (0.004997341, -0.008417423, 0), (0.008300118, -0.0041032014, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch02"
+            {
+                double3 xformOp:translate = (-0.31959205865859985, 0.06498382985591888, 0.5729792827606202)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.010152216, 0, 0), (0.008867523, 0.0043837004, 0), (0.0039258753, 0.0066126673, 0), (-0.0011392798, 0.0060952813, 0), (-0.0059222826, 0.005257445, 0), (-0.00661246, 0.0014935334, 0), (-0.009698832, -0.0021906416, 0), (-0.005175438, -0.004594441, 0), (-0.0016860894, -0.0090207765, 0), (0.003986562, -0.0067148875, 0), (0.010330869, -0.0051071127, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch03"
+            {
+                double3 xformOp:translate = (-0.32662999629974365, 0.03299315273761749, 0.5726682061195374)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009829278, 0, 0), (0.010206015, 0.0050453907, 0), (0.0034437776, 0.005800632, 0), (-0.0014924087, 0.007984562, 0), (-0.0045693163, 0.0040563634, 0), (-0.008743265, 0.0019748108, 0), (-0.0073097167, -0.0016510204, 0), (-0.0060429615, -0.0053645764, 0), (-0.0014253894, -0.007626001, 0), (0.0041647693, -0.0070150555, 0), (0.010183182, -0.0050341026, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch04"
+            {
+                double3 xformOp:translate = (-0.32899999618530273, 2.32682895373737e-17, 0.5726500267028809)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012179286, 0, 0), (0.008705864, 0.0043037836, 0), (0.0043753595, 0.00736977, 0), (-0.0013836864, 0.0074028852, 0), (-0.005229263, 0.004642224, 0), (-0.008816117, 0.001991266, 0), (-0.006502227, -0.0014686355, 0), (-0.0065786047, -0.0058400882, 0), (-0.001104725, -0.005910408, 0), (0.00485475, -0.008177246, 0), (0.008068981, -0.0039889375, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch05"
+            {
+                double3 xformOp:translate = (-0.32662999629974365, -0.03299315273761749, 0.5726682061195374)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.012160487, 0, 0), (0.008236018, 0.0040715137, 0), (0.0050963312, 0.00858416, 0), (-0.0011994643, 0.0064172754, 0), (-0.0069250027, 0.0061475993, 0), (-0.00684456, 0.0015459572, 0), (-0.008649745, -0.001953688, 0), (-0.005025338, -0.0044611916, 0), (-0.001276559, -0.006829741, 0), (0.00415918, -0.0070056417, 0), (0.008239128, -0.0040730503, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch06"
+            {
+                double3 xformOp:translate = (-0.31959205865859985, -0.06498382985591888, 0.5729792827606202)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009586511, 0, 0), (0.010144137, 0.005014801, 0), (0.004378152, 0.007374474, 0), (-0.0014967286, 0.0080076745, 0), (-0.006544809, 0.005810086, 0), (-0.0076547908, 0.0017289611, 0), (-0.008958535, -0.0020234333, 0), (-0.0043770084, -0.0038856438, 0), (-0.0014203584, -0.007599084, 0), (0.0031721792, -0.0053431564, 0), (0.009682448, -0.004786562, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch07"
+            {
+                double3 xformOp:translate = (-0.3080999553203583, -0.0949999988079071, 0.5744101518630982)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.009560599, 0, 0), (0.010260341, 0.005072247, 0), (0.0040500234, 0.00682178, 0), (-0.0017623905, 0.009428997, 0), (-0.0056157405, 0.0049853153, 0), (-0.010224131, 0.002309289, 0), (-0.00701268, -0.0015839298, 0), (-0.0058429823, -0.005187047, 0), (-0.0011021816, -0.0058968016, 0), (0.003621268, -0.0060995934, 0), (0.008417136, -0.00416105, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def Xform "Patch08"
+            {
+                double3 xformOp:translate = (-0.2925029397010803, -0.1221296489238739, 0.5783251637458802)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Mesh "Residue"
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [11]
+                    int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                    point3f[] points = [(0.011318106, 0, 0), (0.008060324, 0.0039846585, 0), (0.004951111, 0.008339554, 0), (-0.0015259545, 0.008164036, 0), (-0.0068724323, 0.0061009307, 0), (-0.009847127, 0.0022241364, 0), (-0.0076599387, -0.0017301238, 0), (-0.0062131374, -0.005515648, 0), (-0.0009412369, -0.005035728, 0), (0.0041178335, -0.0069359983, 0), (0.0063304245, -0.0031294746, 0)]
+                    color3f[] primvars:displayColor = [(0.25, 0.18, 0.09)]
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+        }
+    }
+}
+
+over "World"
+{
+    over "Interior"
+    {
+        over "Men"
+        {
+            over "Wash"
+            {
+                # Stand-off mirror pieces project in front of the shared wall.
+                over "Backboard" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手台背板"
+                ) {}
+                over "MirrorFrame" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜框"
+                ) {}
+                over "MirrorGlass" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面"
+                ) {}
+                over "MirrorJoint0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面接缝"
+                ) {}
+                over "MirrorJoint1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面接缝"
+                ) {}
+                over "MirrorLightHousing0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜下灯座"
+                ) {}
+                over "MirrorLight0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜下灯带"
+                ) {}
+                over "MirrorLightHousing1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜上灯座"
+                ) {}
+                over "MirrorLight1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜上灯带"
+                ) {}
+
+                over "SuspendedBase"
+                {
+                    float3 xformOp:scale = (0.49, 3.048, 0.38)
+                    double3 xformOp:translate = (1.34, 2.04, 0.556)
+                }
+
+                over "Countertop"
+                {
+                    float3 xformOp:scale = (0.6, 3.06, 0.048)
+                    double3 xformOp:translate = (1.32, 2.04, 0.766)
+                }
+
+                over "Shadowline" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜体饰条"
+                )
+                {
+                    float3 xformOp:scale = (0.009, 3.052, 0.024)
+                    double3 xformOp:translate = (1.086, 2.04, 0.7160000000000001)
+                }
+
+                over "DoorReveal1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                )
+                {
+                    float3 xformOp:scale = (0.012, 0.007, 0.29)
+                    double3 xformOp:translate = (1.092, 1.1219999999999999, 0.555)
+                }
+
+                over "DoorReveal2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                )
+                {
+                    float3 xformOp:scale = (0.012, 0.007, 0.29)
+                    double3 xformOp:translate = (1.092, 1.7339999999999998, 0.555)
+                }
+
+                over "DoorReveal3" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                )
+                {
+                    float3 xformOp:scale = (0.012, 0.007, 0.29)
+                    double3 xformOp:translate = (1.092, 2.346, 0.555)
+                }
+
+                def Cube "DoorReveal4" (
+                    prepend references = </World/Interior/Women/Wash/DoorReveal4>
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                )
+                {
+                    float3 xformOp:scale = (0.012, 0.007, 0.29)
+                    double3 xformOp:translate = (1.092, 2.9579999999999993, 0.555)
+                }
+
+                def Xform "Basin01" (
+                    prepend references = @./public_restroom/basin.usdc@
+                )
+                {
+                    double3 xformOp:translate = (1.24, 1.02, 0.7908000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Basin02" (
+                    instanceable = false
+                )
+                {
+                    double3 xformOp:translate = (1.24, 2.06, 0.7908000000000001)
+
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Basin03" (
+                    instanceable = false
+                )
+                {
+                    double3 xformOp:translate = (1.24, 3.1, 0.7908000000000001)
+
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.84, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Soap0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液瓶"
+                )
+                {
+                    float3 xformOp:scale = (0.068, 0.078, 0.16)
+                    double3 xformOp:translate = (1.467, 1.55, 0.88)
+                }
+
+                over "SoapPump0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液泵头"
+                )
+                {
+                    double3 xformOp:translate = (1.467, 1.55, 0.978)
+                }
+
+                over "PumpLever0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液压杆"
+                )
+                {
+                    float3 xformOp:scale = (0.062, 0.018, 0.012)
+                    double3 xformOp:translate = (1.452, 1.55, 0.999)
+                }
+
+                over "Soap1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液瓶"
+                )
+                {
+                    float3 xformOp:scale = (0.068, 0.078, 0.16)
+                    double3 xformOp:translate = (1.467, 2.58, 0.88)
+                }
+
+                over "SoapPump1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液泵头"
+                )
+                {
+                    double3 xformOp:translate = (1.467, 2.58, 0.978)
+                }
+
+                over "PumpLever1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液压杆"
+                )
+                {
+                    float3 xformOp:scale = (0.062, 0.018, 0.012)
+                    double3 xformOp:translate = (1.452, 2.58, 0.999)
+                }
+            }
+
+            over "Stalls"
+            {
+                over "Stall01"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+                }
+
+                over "Stall03"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            def Xform "CleaningTarget" (
+                                prepend inherits = </RestroomTemplates/Toilet>
+                            )
+                            {
+                                custom rel cleaning:surface = </World/Interior/Men/Stalls/Stall03/SeatedToilet/Toilet/OvalSeat>
+
+                                def Xform "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.5, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Xform "Approach"
+                                {
+                                    double3 xformOp:translate = (-2.58, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Camera "DetailCamera"
+                                {
+                                    float2 clippingRange = (0.035, 100)
+                                    float focalLength = 20
+                                    matrix4d xformOp:transform = ( (-0.48483556172784104, -0.8746053270384584, 0, 0), (0.596181453167843, -0.3304918925169564, 0.7316712266306767, -0), (-0.6399235524519531, 0.3547402301635827, 0.6816576971770805, 0), (-0.81, 0.51, 1.4299999999999995, 1) )
+                                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Urinals"
+            {
+                over "Urinal01" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Urinal>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Urinals/Urinal01/Porcelain/WallHungBowl>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.961, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-1.641, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.4341419219418057, -0.9008444880292465, -2.775557561562892e-17, 0), (0.5298107223980884, -0.2553304686255848, 0.8087687866278318, -0), (-0.728574903523784, 0.3511204354331489, 0.5881267293505243, 0), (-1.0199999999999998, 0.4000000000000001, 1.29, 1) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Urinal02" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Urinal>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Urinals/Urinal02/Porcelain/WallHungBowl>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.961, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-1.641, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.4341419219418057, -0.9008444880292465, -2.775557561562892e-17, 0), (0.5298107223980884, -0.2553304686255848, 0.8087687866278318, -0), (-0.728574903523784, 0.3511204354331489, 0.5881267293505243, 0), (-1.0199999999999998, 0.4000000000000001, 1.29, 1) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Urinal03" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Urinal>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Urinals/Urinal03/Porcelain/WallHungBowl>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.961, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-1.641, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.4341419219418057, -0.9008444880292465, -2.775557561562892e-17, 0), (0.5298107223980884, -0.2553304686255848, 0.8087687866278318, -0), (-0.728574903523784, 0.3511204354331489, 0.5881267293505243, 0), (-1.0199999999999998, 0.4000000000000001, 1.29, 1) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Urinal04" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Urinal>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Men/Urinals/Urinal04/Porcelain/WallHungBowl>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.961, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-1.641, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.4341419219418057, -0.9008444880292465, -2.775557561562892e-17, 0), (0.5298107223980884, -0.2553304686255848, 0.8087687866278318, -0), (-0.728574903523784, 0.3511204354331489, 0.5881267293505243, 0), (-1.0199999999999998, 0.4000000000000001, 1.29, 1) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Women"
+        {
+            over "Stalls"
+            {
+                over "Stall01"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            def Xform "CleaningTarget" (
+                                prepend inherits = </RestroomTemplates/Toilet>
+                            )
+                            {
+                                custom rel cleaning:surface = </World/Interior/Women/Stalls/Stall01/SeatedToilet/Toilet/OvalSeat>
+
+                                def Xform "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.5, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Xform "Approach"
+                                {
+                                    double3 xformOp:translate = (-2.58, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Camera "DetailCamera"
+                                {
+                                    float2 clippingRange = (0.035, 100)
+                                    float focalLength = 20
+                                    matrix4d xformOp:transform = ( (-0.48483556172784104, -0.8746053270384584, 0, 0), (0.596181453167843, -0.3304918925169564, 0.7316712266306767, -0), (-0.6399235524519531, 0.3547402301635827, 0.6816576971770805, 0), (-0.81, 0.51, 1.4299999999999995, 1) )
+                                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "Stall03"
+                {
+                    over "Door"
+                    {
+                        float xformOp:rotateZ = -90
+                    }
+
+                    over "SeatedToilet"
+                    {
+                        over "Toilet"
+                        {
+                            def Xform "CleaningTarget" (
+                                prepend inherits = </RestroomTemplates/Toilet>
+                            )
+                            {
+                                custom rel cleaning:surface = </World/Interior/Women/Stalls/Stall03/SeatedToilet/Toilet/OvalSeat>
+
+                                def Xform "Dock"
+                                {
+                                    double3 xformOp:translate = (-0.5, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Xform "Approach"
+                                {
+                                    double3 xformOp:translate = (-2.58, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                }
+
+                                def Camera "DetailCamera"
+                                {
+                                    float2 clippingRange = (0.035, 100)
+                                    float focalLength = 20
+                                    matrix4d xformOp:transform = ( (-0.48483556172784104, -0.8746053270384584, 0, 0), (0.596181453167843, -0.3304918925169564, 0.7316712266306767, -0), (-0.6399235524519531, 0.3547402301635827, 0.6816576971770805, 0), (-0.81, 0.51, 1.4299999999999995, 1) )
+                                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "Wash"
+            {
+                # Stand-off mirror pieces project in front of the shared wall.
+                over "Backboard" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手台背板"
+                ) {}
+                over "MirrorFrame" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜框"
+                ) {}
+                over "MirrorGlass" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面"
+                ) {}
+                over "MirrorJoint0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面接缝"
+                ) {}
+                over "MirrorJoint1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜面接缝"
+                ) {}
+                over "MirrorLightHousing0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜下灯座"
+                ) {}
+                over "MirrorLight0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜下灯带"
+                ) {}
+                over "MirrorLightHousing1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜上灯座"
+                ) {}
+                over "MirrorLight1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "镜上灯带"
+                ) {}
+
+                over "Shadowline" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜体饰条"
+                ) {}
+                over "DoorReveal1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                ) {}
+                over "DoorReveal2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                ) {}
+                over "DoorReveal3" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                ) {}
+                over "DoorReveal4" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "柜门接缝"
+                ) {}
+
+                over "Soap0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液瓶"
+                )
+                {
+                }
+
+                over "Soap1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液瓶"
+                )
+                {
+                }
+
+                over "SoapPump0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液泵头"
+                )
+                {
+                }
+
+                over "SoapPump1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液泵头"
+                )
+                {
+                }
+
+                over "PumpLever0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液压杆"
+                )
+                {
+                }
+
+                over "PumpLever1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    displayName = "洗手液压杆"
+                )
+                {
+                }
+
+                over "Basin01" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Women/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Basin02" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Women/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+
+                over "Basin03" (
+                    instanceable = false
+                )
+                {
+                    def Xform "CleaningTarget" (
+                        prepend inherits = </RestroomTemplates/Vanity>
+                    )
+                    {
+                        custom rel cleaning:surface = </World/Interior/Women/Wash/Countertop>
+
+                        def Xform "Dock"
+                        {
+                            double3 xformOp:translate = (-0.62, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Xform "Approach"
+                        {
+                            double3 xformOp:translate = (-2.49, 0.3, -0.7908)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Camera "DetailCamera"
+                        {
+                            float2 clippingRange = (0.035, 100)
+                            float focalLength = 20
+                            matrix4d xformOp:transform = ( (-0.5547001962252293, -0.8320502943378438, -2.775557561562892e-17, 0), (0.5361063642883592, -0.3574042428589062, 0.7647562836328771, -0), (-0.6363156908934507, 0.4242104605956339, 0.6443196618480852, 0), (-0.8300000000000003, 0.7200000000000001, 0.8700000000000002, 1.0000000000000002) )
+                            uniform token[] xformOpOrder = ["xformOp:transform"]
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Stations"
+    {
+        over "Cleaning"
+        {
+            over "Vanity" (
+                active = false
+            )
+            {
+            }
+
+            over "Toilet"
+            {
+                over "Dock" (
+                    active = false
+                )
+                {
+                }
+
+                over "Approach" (
+                    active = false
+                )
+                {
+                }
+
+                over "WipePath" (
+                    active = false
+                )
+                {
+                }
+
+                over "Soil" (
+                    active = false
+                )
+                {
+                }
+
+                def Xform "CleaningTarget" (
+                    prepend inherits = </RestroomTemplates/Toilet>
+                )
+                {
+                    custom rel cleaning:surface = </World/Stations/Cleaning/Toilet/OvalSeat>
+
+                    def Xform "Dock"
+                    {
+                        double3 xformOp:translate = (-0.5, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Xform "Approach"
+                    {
+                        double3 xformOp:translate = (-2.58, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Camera "DetailCamera"
+                    {
+                        float2 clippingRange = (0.035, 100)
+                        float focalLength = 20
+                        matrix4d xformOp:transform = ( (-0.48483556172784104, -0.8746053270384584, 0, 0), (0.596181453167843, -0.3304918925169564, 0.7316712266306767, -0), (-0.6399235524519531, 0.3547402301635827, 0.6816576971770805, 0), (-0.81, 0.51, 1.4299999999999995, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+        }
+    }
+
+    def "CleaningTargets"
+    {
+        def "Men"
+        {
+            def Scope "Toilet01" (
+                displayName = "男厕 01 号马桶"
+            )
+            {
+                custom rel cleaning:fixture = </World/Stations/Cleaning/Toilet>
+                custom rel cleaning:target = </World/Stations/Cleaning/Toilet/CleaningTarget>
+            }
+
+            def Scope "Toilet03" (
+                displayName = "男厕 03 号马桶"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Stalls/Stall03/SeatedToilet/Toilet>
+                custom rel cleaning:target = </World/Interior/Men/Stalls/Stall03/SeatedToilet/Toilet/CleaningTarget>
+            }
+
+            def Scope "Vanity01" (
+                displayName = "男厕 01 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Wash/Basin01>
+                custom rel cleaning:target = </World/Interior/Men/Wash/Basin01/CleaningTarget>
+            }
+
+            def Scope "Vanity02" (
+                displayName = "男厕 02 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Wash/Basin02>
+                custom rel cleaning:target = </World/Interior/Men/Wash/Basin02/CleaningTarget>
+            }
+
+            def Scope "Vanity03" (
+                displayName = "男厕 03 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Wash/Basin03>
+                custom rel cleaning:target = </World/Interior/Men/Wash/Basin03/CleaningTarget>
+            }
+
+            def Scope "Urinal01" (
+                displayName = "男厕 01 号小便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Urinals/Urinal01>
+                custom rel cleaning:target = </World/Interior/Men/Urinals/Urinal01/CleaningTarget>
+            }
+
+            def Scope "Urinal02" (
+                displayName = "男厕 02 号小便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Urinals/Urinal02>
+                custom rel cleaning:target = </World/Interior/Men/Urinals/Urinal02/CleaningTarget>
+            }
+
+            def Scope "Urinal03" (
+                displayName = "男厕 03 号小便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Urinals/Urinal03>
+                custom rel cleaning:target = </World/Interior/Men/Urinals/Urinal03/CleaningTarget>
+            }
+
+            def Scope "Urinal04" (
+                displayName = "男厕 04 号小便器"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Men/Urinals/Urinal04>
+                custom rel cleaning:target = </World/Interior/Men/Urinals/Urinal04/CleaningTarget>
+            }
+        }
+
+        def "Women"
+        {
+            def Scope "Toilet01" (
+                displayName = "女厕 01 号马桶"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Stalls/Stall01/SeatedToilet/Toilet>
+                custom rel cleaning:target = </World/Interior/Women/Stalls/Stall01/SeatedToilet/Toilet/CleaningTarget>
+            }
+
+            def Scope "Toilet03" (
+                displayName = "女厕 03 号马桶"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Stalls/Stall03/SeatedToilet/Toilet>
+                custom rel cleaning:target = </World/Interior/Women/Stalls/Stall03/SeatedToilet/Toilet/CleaningTarget>
+            }
+
+            def Scope "Vanity01" (
+                displayName = "女厕 01 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Wash/Basin01>
+                custom rel cleaning:target = </World/Interior/Women/Wash/Basin01/CleaningTarget>
+            }
+
+            def Scope "Vanity02" (
+                displayName = "女厕 02 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Wash/Basin02>
+                custom rel cleaning:target = </World/Interior/Women/Wash/Basin02/CleaningTarget>
+            }
+
+            def Scope "Vanity03" (
+                displayName = "女厕 03 号洗手台"
+            )
+            {
+                custom rel cleaning:fixture = </World/Interior/Women/Wash/Basin03>
+                custom rel cleaning:target = </World/Interior/Women/Wash/Basin03/CleaningTarget>
+            }
+        }
+    }
+
+    over "Navigation"
+    {
+        def Xform "MenDoorInside"
+        {
+            double3 xformOp:translate = (-1.55, 3, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "WomenDoorInside"
+        {
+            double3 xformOp:translate = (4.95, 3, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "MenLobby"
+        {
+            double3 xformOp:translate = (-1.55, 5.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "WomenLobby"
+        {
+            double3 xformOp:translate = (4.95, 5.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "Robot"
+    {
+        # The gripper uses closed-loop linkage and its fingers close together.
+        # Filter only that assembly. Directly linked arm bodies are filtered by their joints.
+        def PhysicsCollisionGroup "GripperContacts"
+        {
+            rel collection:colliders:includes = [
+                </World/Robot/Arm/gripper_base_link>,
+                </World/Robot/Arm/gripper_finger1_knuckle_link>,
+                </World/Robot/Arm/gripper_finger1_finger_link>,
+                </World/Robot/Arm/gripper_finger1_inner_knuckle_link>,
+                </World/Robot/Arm/gripper_finger1_finger_tip_link>,
+                </World/Robot/Arm/gripper_finger2_knuckle_link>,
+                </World/Robot/Arm/gripper_finger2_finger_link>,
+                </World/Robot/Arm/gripper_finger2_inner_knuckle_link>,
+                </World/Robot/Arm/gripper_finger2_finger_tip_link>
+            ]
+            rel physics:filteredGroups = [</World/Robot/GripperContacts>]
+        }
+
+        def PhysicsCollisionGroup "BaseContacts"
+        {
+            rel collection:colliders:includes = [
+                </World/Robot/Base>,
+                </World/Robot/RestroomArmRiser>
+            ]
+            rel physics:filteredGroups = [</World/Robot/BaseContacts>]
+        }
+
+        over "Base"
+        {
+            over "chassis" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                bool physxArticulation:enabledSelfCollisions = 1
+                float physxContactReport:threshold = 0
+
+                over "camera_collision" (
+                    displayName = "车头相机"
+                )
+                {
+                    bool physics:collisionEnabled = 0
+                }
+
+                over "lidar_collision" (
+                    displayName = "底盘下方雷达"
+                )
+                {
+                    double3 xformOp:translate = (0.32075, 0, 0.0635)
+                    float3 xformOp:scale = (0.071, 0.053, 0.037)
+                }
+
+                def Xform "UnderbodyLidarMount" (
+                    displayName = "底盘雷达固定支架"
+                )
+                {
+                    # The rear of the carrier overlaps the underside of the original chassis.
+                    def Cube "Carrier" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        displayName = "雷达承板"
+                    )
+                    {
+                        bool physics:collisionEnabled = 1
+                        color3f[] primvars:displayColor = [(0.055, 0.061, 0.065)]
+                        double size = 1
+                        double3 xformOp:translate = (0.299, 0, 0.104)
+                        float3 xformOp:scale = (0.110, 0.075, 0.006)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                over "body_collision"
+                {
+                    bool physics:collisionEnabled = 0
+                }
+
+                over "visual"
+                {
+                    # Invert around the forward axis so the head hangs below its mounting plate.
+                    # The baked N10 reference at (0.235, 0, 0.348) maps to (0.325, 0, 0.070).
+                    over "N10_lidar"
+                    {
+                        double3 xformOp:translate = (0.09, 0, 0.418)
+                        float3 xformOp:rotateXYZ = (180, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    }
+
+                    over "lidar_spacer" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        displayName = "底盘雷达隔套"
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        double3 xformOp:translate = (0.09, 0, 0.418)
+                        float3 xformOp:rotateXYZ = (180, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    }
+
+                    over "lidar_mount" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    # Keep the mast through the camera plate height after removing the upper mount.
+                    over "mast_profile_left"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.16345)
+                        float3 xformOp:scale = (1, 1, 0.3)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    over "mast_profile_right"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.16345)
+                        float3 xformOp:scale = (1, 1, 0.3)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    over "depth_camera" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        displayName = "车头相机"
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                    }
+
+                    over "body_shell" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        displayName = "底盘外壳"
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                    }
+                }
+
+                over "CleaningToolRack"
+                {
+                    over "Base" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        displayName = "工具架托盘"
+                    )
+                    {
+                    }
+
+                    over "Back" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        displayName = "工具架背板"
+                    )
+                    {
+                    }
+
+                    over "EndL" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        displayName = "工具架左挡板"
+                    )
+                    {
+                    }
+
+                    over "EndR" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        displayName = "工具架右挡板"
+                    )
+                    {
+                    }
+                }
+
+                def Xform "RestroomLiftGuide" (
+                    displayName = "升降柱固定导套"
+                )
+                {
+                    double3 xformOp:translate = (0.1, 0, 0.2255)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Cylinder "GuideSleeve" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.075
+                        double radius = 0.057
+                        color3f[] primvars:displayColor = [(0.18, 0.24, 0.27)]
+                        double3 xformOp:translate = (0, 0, -0.0195)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+
+                    def Cylinder "IntermediateTube"
+                    {
+                        uniform token axis = "Z"
+                        double height = 1
+                        double radius = 0.053
+                        color3f[] primvars:displayColor = [(0.32, 0.39, 0.43)]
+                        double3 xformOp:translate = (0, 0, 0.064)
+                        float3 xformOp:scale = (1, 1, 0.108)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "UpperSeal" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        double radius = 0.060
+                        color3f[] primvars:displayColor = [(0.13, 0.16, 0.17)]
+                        double3 xformOp:translate = (0, 0, 0.017)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+                }
+            }
+
+            over "front_left" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "front_right" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "rear_left" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "rear_right" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+        }
+
+        def Xform "RestroomArmRiser" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI"]
+            displayName = "机械臂升降滑台"
+        )
+        {
+            float physxContactReport:threshold = 0
+            point3f physics:centerOfMass = (0, 0, -0.053)
+            float3 physics:diagonalInertia = (0.012, 0.012, 0.004)
+            float physics:mass = 2.0574594
+            double3 xformOp:translate = (0.1, 0, 0.496)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "SlidingShaft" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.241
+                double radius = 0.046
+                color3f[] primvars:displayColor = [(0.57, 0.65, 0.69)]
+                double3 xformOp:translate = (0, 0, -0.1315)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "TopFlange" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.13, 0.17, 0.18)]
+                double size = 1
+                float3 xformOp:scale = (0.155, 0.155, 0.012)
+                double3 xformOp:translate = (0, 0, -0.006)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def PhysicsPrismaticJoint "RestroomRiserJoint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear", "PhysxJointAPI"]
+            displayName = "机械臂升降关节"
+        )
+        {
+            uniform token physics:axis = "Z"
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 0.38
+            rel physics:body0 = </World/Robot/Base/chassis>
+            rel physics:body1 = </World/Robot/RestroomArmRiser>
+            point3f physics:localPos0 = (0.1, 0, 0.2555)
+            point3f physics:localPos1 = (0, 0, 0)
+            uniform token drive:linear:physics:type = "acceleration"
+            float drive:linear:physics:damping = 310
+            float drive:linear:physics:stiffness = 24000
+            float drive:linear:physics:maxForce = 800
+            float drive:linear:physics:targetPosition = 0.22
+            float state:linear:physics:position = 0.22
+            float state:linear:physics:velocity = 0
+            float physxJoint:maxJointVelocity = 0.085
+            custom double lift:exchangeHeight = 0.32
+            custom double lift:fixtureHeight = 0.32
+            custom double lift:transitHeight = 0.22
+        }
+
+        over "ArmMount"
+        {
+            rel physics:body0 = </World/Robot/RestroomArmRiser>
+            point3f physics:localPos0 = (0, 0, 0)
+        }
+
+        over "Arm"
+        {
+            double3 xformOp:translate:mount = (0.1, 0, 0.496)
+
+            over "base_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link1" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link2" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link3" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link4" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link5" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "Link6" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger1_knuckle_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger1_finger_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger1_inner_knuckle_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger1_finger_tip_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger2_knuckle_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger2_finger_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger2_inner_knuckle_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+            over "gripper_finger2_finger_tip_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+            }
+
+            over "gripper_base_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+
+                over "ToolCoupler"
+                {
+                    over "WristSupport" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                    }
+
+                    over "Spine" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "LockFace" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                def Xform "RestroomWiper" (
+                    displayName = "卫生间清洁擦头"
+                )
+                {
+                    custom double cleaning:padReach = 0.06
+                    double3 xformOp:translate = (-0.000714, 0.004217, 0.214583)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Cube "Grip"
+                    {
+                        color3f[] primvars:displayColor = [(0.09, 0.2, 0.21)]
+                        double size = 1
+                        float3 xformOp:scale = (0.037, 0.041, 0.065)
+                        double3 xformOp:translate = (0, 0, 0.007)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "PadCarrier"
+                    {
+                        color3f[] primvars:displayColor = [(0.13, 0.3, 0.33)]
+                        double size = 1
+                        float3 xformOp:scale = (0.075, 0.054, 0.014)
+                        double3 xformOp:translate = (0, 0, 0.042)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "Foam"
+                    {
+                        color3f[] primvars:displayColor = [(0.78, 0.87, 0.77)]
+                        double size = 1
+                        float3 xformOp:scale = (0.079, 0.058, 0.003)
+                        double3 xformOp:translate = (0, 0, 0.0465)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "WipingFace" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Robot/Arm/gripper_base_link/RestroomWiper/FoamContact>
+                        bool physics:collisionEnabled = 1
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        color3f[] primvars:displayColor = [(0.19, 0.68, 0.64)]
+                        double size = 1
+                        float3 xformOp:scale = (0.079, 0.058, 0.012)
+                        double3 xformOp:translate = (0, 0, 0.054)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Material "FoamContact" (
+                        prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                    )
+                    {
+                        float physics:dynamicFriction = 0.24
+                        float physics:staticFriction = 0.3
+                        float physxMaterial:compliantContactDamping = 4
+                        float physxMaterial:compliantContactStiffness = 1500
+                    }
+                }
+            }
+        }
+    }
+}
+

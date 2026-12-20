@@ -1,0 +1,115 @@
+#usda 1.0
+
+over "World"
+{
+    over "Robot"
+    {
+        over "DetachableTools"
+        {
+            def Xform "VanityPad" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                displayName = "洗手台抹布 · 浮动贴合头"
+            )
+            {
+                float physics:mass = 0.03
+                float physxContactReport:threshold = 0
+                int physxRigidBody:solverPositionIterationCount = 24
+                token visibility = "invisible"
+                quatd xformOp:orient = (6.123233995736766e-17, 1, 0, 0)
+                double3 xformOp:translate = (-0.2957140016555786, -0.07800000000000003, 0.5329169945716858)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def Cube "WorkingFace" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                    color3f[] primvars:displayColor = [(0.35, 0.76, 0.62)]
+                    double size = 1
+                    float3 xformOp:scale = (0.148, 0.047, 0.012)
+                    double3 xformOp:translate = (-1.3877787807814457e-17, 0, -0.005999999999999978)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Holder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                )
+                {
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                    color3f[] primvars:displayColor = [(0.08, 0.112, 0.13)]
+                    double size = 1
+                    float3 xformOp:scale = (0.13912, 0.0423, 0.013)
+                    double3 xformOp:translate = (-1.3877787807814457e-17, 0, -0.01399999999999997)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seam0"
+                {
+                    color3f[] primvars:displayColor = [(0.2345, 0.5092, 0.4154)]
+                    double size = 1
+                    float3 xformOp:scale = (0.149, 0.0008, 0.0015)
+                    double3 xformOp:translate = (-1.3877787807814457e-17, -0.004, -0.009999999999999967)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seam1"
+                {
+                    color3f[] primvars:displayColor = [(0.2345, 0.5092, 0.4154)]
+                    double size = 1
+                    float3 xformOp:scale = (0.149, 0.0008, 0.0015)
+                    double3 xformOp:translate = (-1.3877787807814457e-17, 0, -0.009999999999999967)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seam2"
+                {
+                    color3f[] primvars:displayColor = [(0.2345, 0.5092, 0.4154)]
+                    double size = 1
+                    float3 xformOp:scale = (0.149, 0.0008, 0.0015)
+                    double3 xformOp:translate = (-1.3877787807814457e-17, 0.004, -0.009999999999999967)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "ToolLatches"
+        {
+            def PhysicsJoint "VanityPadGimbal" (
+                prepend apiSchemas = ["PhysicsLimitAPI:transX", "PhysicsLimitAPI:transY", "PhysicsLimitAPI:transZ", "PhysicsLimitAPI:rotZ", "PhysicsLimitAPI:rotX", "PhysicsDriveAPI:rotX", "PhysicsLimitAPI:rotY", "PhysicsDriveAPI:rotY"]
+            )
+            {
+                float drive:rotX:physics:damping = 0.005
+                float drive:rotX:physics:stiffness = 0.02
+                float drive:rotX:physics:targetPosition = 0
+                uniform token drive:rotX:physics:type = "force"
+                float drive:rotY:physics:damping = 0.005
+                float drive:rotY:physics:stiffness = 0.02
+                float drive:rotY:physics:targetPosition = 0
+                uniform token drive:rotY:physics:type = "force"
+                float limit:rotX:physics:high = 45
+                float limit:rotX:physics:low = -45
+                float limit:rotY:physics:high = 45
+                float limit:rotY:physics:low = -45
+                float limit:rotZ:physics:high = -1
+                float limit:rotZ:physics:low = 1
+                float limit:transX:physics:high = -1
+                float limit:transX:physics:low = 1
+                float limit:transY:physics:high = -1
+                float limit:transY:physics:low = 1
+                float limit:transZ:physics:high = -1
+                float limit:transZ:physics:low = 1
+                rel physics:body0 = </World/Robot/DetachableTools/VanityCloth>
+                rel physics:body1 = </World/Robot/DetachableTools/VanityPad>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                point3f physics:localPos0 = (-0.065714, 0, 0.212583)
+            }
+        }
+    }
+}
+

@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (0.9, -1.9, 1.05)
+                double3 target = (0.015, -0.015, 0.38)
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+    }
+    defaultPrim = "World"
+    endTimeCode = 3600
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Robot" (
+        prepend references = @./ranger_robot.usda@
+    )
+    {
+        double3 xformOp:translate:spawn = (0, 0, 0.003)
+        uniform token[] xformOpOrder = ["xformOp:translate:spawn"]
+    }
+
+    def PhysicsScene "Physics" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        token physxScene:solverType = "TGS"
+        uint physxScene:timeStepsPerSecond = 120
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/FloorMaterial>
+        rel material:binding:physics = </World/FloorMaterial>
+        color3f[] primvars:displayColor = [(0.13, 0.16, 0.19)]
+        double size = 1
+        float3 xformOp:scale = (80, 80, 0.06)
+        double3 xformOp:translate = (0, 0, -0.03)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Material "FloorMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        token outputs:surface.connect = </World/FloorMaterial/Surface.outputs:surface>
+        float physics:dynamicFriction = 0.8
+        float physics:restitution = 0
+        float physics:staticFriction = 0.9
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.13, 0.16, 0.19)
+            float inputs:roughness = 0.86
+            token outputs:surface
+        }
+    }
+
+    def "Lighting"
+    {
+        def DomeLight "Fill"
+        {
+            color3f inputs:color = (0.9, 0.95, 1)
+            float inputs:intensity = 420
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:angle = 3.5
+            color3f inputs:color = (1, 0.94, 0.86)
+            float inputs:intensity = 1800
+            float3 xformOp:rotateXYZ = (36, -27, -30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Camera "Overview"
+    {
+        float2 clippingRange = (0.01, 100)
+        float focalLength = 36
+        float horizontalAperture = 36
+        float verticalAperture = 20.25
+        matrix4d xformOp:transform = ( (0.9051992447038335, 0.4249874437999431, 1.387778780781446e-17, 0), (-0.13016494763731654, 0.2772439845156403, 0.95194162607613, -0), (0.40456323831285557, -0.8616968409262518, 0.3062795137509754, 0), (0.9000000000000004, -1.9000000000000004, 1.0500000000000003, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

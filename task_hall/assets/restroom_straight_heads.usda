@@ -1,0 +1,1094 @@
+#usda 1.0
+(
+    doc = "Straight cleaning tool heads, centered shafts, and matching PhysX geometry."
+)
+
+def "World"
+{
+    def "Robot"
+    {
+        def "Base"
+        {
+            def "chassis"
+            {
+                over "CleaningToolRack"
+                {
+                    over "VacuumSaddle"
+                    {
+                        over "Latch"
+                        {
+                            over "GuideRight"
+                            {
+                                double3 xformOp:translate = (0.055, 0.0325, 0.014)
+                            }
+
+                            over "Pedestal"
+                            {
+                                float3 xformOp:scale = (0.028, 0.039, 0.136)
+                                double3 xformOp:translate = (0.088, 0, -0.0535)
+                            }
+
+                            over "HingePin"
+                            {
+                                double height = 0.166
+                                double3 xformOp:translate = (0.092, -0.029, -0.009)
+                            }
+
+                            over "Lever"
+                            {
+                                over "Handle" (
+                                    displayName = "外侧吸尘工具卡扣拨片"
+                                )
+                                {
+                                    float3 xformOp:scale = (0.024, 0.025, 0.008)
+                                    double3 xformOp:translate = (0.013, -0.096, 0.003)
+                                }
+                            }
+
+                            over "MotionColliders"
+                            {
+                                over "Step0"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023999999463558196, 0, 0, 0), (0, 0.02500000037252903, 0, 0), (0, 0, 0.00800000037997961, 0), (0.10500000004470349, -0.096, -0.005999999999999999, 1) )
+                                    }
+                                }
+
+                                over "Step1"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023941536671100723, 0, -0.0016741553324387188, 0), (0, 0.02500000037252903, 0, 0), (0.0005580518164590402, 0, 0.007980512781132593, 0), (0.10517760211920468, -0.096, -0.006914142011012513, 1) )
+                                    }
+                                }
+
+                                over "Step2"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0237664331185765, 0, -0.003340154348383303, 0), (0, 0.02500000037252903, 0, 0), (0.0011133848605634647, 0, 0.007922144926214238, 0), (0.10529100424078905, -0.096, -0.007838446112477662, 1) )
+                                    }
+                                }
+
+                                over "Step3"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023475541892892072, 0, -0.004989880468093703, 0), (0, 0.02500000037252903, 0, 0), (0.0016632936055442785, 0, 0.007825181177546589, 0), (0.10533965392571935, -0.096, -0.008768409187723833, 1) )
+                                    }
+                                }
+
+                                over "Step4"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023070280186858697, 0, -0.00661529639174458, 0), (0, 0.02500000037252903, 0, 0), (0.0022050989512725685, 0, 0.007690093932766396, 0), (0.10532331415762089, -0.096, -0.009699500550127981, 1) )
+                                    }
+                                }
+
+                                over "Step5"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.022552622394771397, 0, -0.008208483256342148, 0), (0, 0.02500000037252903, 0, 0), (0.002736161276566031, 0, 0.007517541323351303, 0), (0.10524206454220135, -0.096, -0.01062718401616546, 1) )
+                                    }
+                                }
+
+                                over "Step6"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02192509049335845, 0, -0.009761679215628668, 0), (0, 0.02500000037252903, 0, 0), (0.0032538932991580333, 0, 0.007308364008269454, 0), (0.10509630091941988, -0.096, -0.011546940005240145, 1) )
+                                    }
+                                }
+
+                                over "Step7"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02119074175496425, 0, -0.011267317255017208, 0), (0, 0.02500000037252903, 0, 0), (0.003755772680676748, 0, 0.007063581078373498, 0), (0.10488673343499456, -0.096, -0.012454287558626813, 1) )
+                                    }
+                                }
+
+                                over "Step8"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.020353153852825774, 0, -0.012718062057326071, 0), (0, 0.02500000037252903, 0, 0), (0.004239354315224155, 0, 0.006784385091492393, 0), (0.10461438308064384, -0.096, -0.013344806170251623, 1) )
+                                    }
+                                }
+
+                                over "Step9"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0194164074310082, 0, -0.014106845739706777, 0), (0, 0.02500000037252903, 0, 0), (0.0047022822416861974, 0, 0.006472136262409542, 0), (0.10428057671991761, -0.096, -0.014214157322953357, 1) )
+                                    }
+                                }
+
+                                over "Step10"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.018385066223917213, 0, -0.0154269022876588, 0), (0, 0.02500000037252903, 0, 0), (0.0051423011217385005, 0, 0.006128355836033094, 0), (0.10388694062385119, -0.096, -0.015058105625302921, 1) )
+                                    }
+                                }
+                            }
+                        }
+
+                        over "RailLeft" (
+                            displayName = "上出接管避让导轨"
+                        )
+                        {
+                            float3 xformOp:scale = (0.0475, 0.013, 0.010)
+                            double3 xformOp:translate = (-0.06375, -0.061, -0.009)
+                        }
+
+                        over "RailRight"
+                        {
+                            double3 xformOp:translate = (-0.032, 0.061, -0.043)
+                        }
+
+                        over "HeelRight"
+                        {
+                            float3 xformOp:scale = (0.015, 0.013, 0.08)
+                            double3 xformOp:translate = (-0.083, 0.061, -0.083)
+                        }
+                    }
+
+                    over "ToiletClothSaddle"
+                    {
+                        over "Latch"
+                        {
+                            over "GuideRight"
+                            {
+                                double3 xformOp:translate = (0.055, 0.0325, 0.014)
+                            }
+
+                            over "Pedestal"
+                            {
+                                float3 xformOp:scale = (0.022, 0.039, 0.136)
+                                double3 xformOp:translate = (0.091, 0, -0.0535)
+                            }
+
+                            over "Lever"
+                            {
+                                over "Handle"
+                                {
+                                    float3 xformOp:scale = (0.024, 0.025, 0.008)
+                                    double3 xformOp:translate = (0.013, 0, 0.003)
+                                }
+                            }
+
+                            over "MotionColliders"
+                            {
+                                over "Step0"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023999999463558196, 0, 0, 0), (0, 0.02500000037252903, 0, 0), (0, 0, 0.00800000037997961, 0), (0.10500000004470349, 0, -0.005999999999999999, 1) )
+                                    }
+                                }
+
+                                over "Step1"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023941536671100723, 0, -0.0016741553324387188, 0), (0, 0.02500000037252903, 0, 0), (0.0005580518164590402, 0, 0.007980512781132593, 0), (0.10517760211920468, 0, -0.006914142011012513, 1) )
+                                    }
+                                }
+
+                                over "Step2"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0237664331185765, 0, -0.003340154348383303, 0), (0, 0.02500000037252903, 0, 0), (0.0011133848605634647, 0, 0.007922144926214238, 0), (0.10529100424078905, 0, -0.007838446112477662, 1) )
+                                    }
+                                }
+
+                                over "Step3"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023475541892892072, 0, -0.004989880468093703, 0), (0, 0.02500000037252903, 0, 0), (0.0016632936055442785, 0, 0.007825181177546589, 0), (0.10533965392571935, 0, -0.008768409187723833, 1) )
+                                    }
+                                }
+
+                                over "Step4"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023070280186858697, 0, -0.00661529639174458, 0), (0, 0.02500000037252903, 0, 0), (0.0022050989512725685, 0, 0.007690093932766396, 0), (0.10532331415762089, 0, -0.009699500550127981, 1) )
+                                    }
+                                }
+
+                                over "Step5"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.022552622394771397, 0, -0.008208483256342148, 0), (0, 0.02500000037252903, 0, 0), (0.002736161276566031, 0, 0.007517541323351303, 0), (0.10524206454220135, 0, -0.01062718401616546, 1) )
+                                    }
+                                }
+
+                                over "Step6"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02192509049335845, 0, -0.009761679215628668, 0), (0, 0.02500000037252903, 0, 0), (0.0032538932991580333, 0, 0.007308364008269454, 0), (0.10509630091941988, 0, -0.011546940005240145, 1) )
+                                    }
+                                }
+
+                                over "Step7"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02119074175496425, 0, -0.011267317255017208, 0), (0, 0.02500000037252903, 0, 0), (0.003755772680676748, 0, 0.007063581078373498, 0), (0.10488673343499456, 0, -0.012454287558626813, 1) )
+                                    }
+                                }
+
+                                over "Step8"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.020353153852825774, 0, -0.012718062057326071, 0), (0, 0.02500000037252903, 0, 0), (0.004239354315224155, 0, 0.006784385091492393, 0), (0.10461438308064384, 0, -0.013344806170251623, 1) )
+                                    }
+                                }
+
+                                over "Step9"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0194164074310082, 0, -0.014106845739706777, 0), (0, 0.02500000037252903, 0, 0), (0.0047022822416861974, 0, 0.006472136262409542, 0), (0.10428057671991761, 0, -0.014214157322953357, 1) )
+                                    }
+                                }
+
+                                over "Step10"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.018385066223917213, 0, -0.0154269022876588, 0), (0, 0.02500000037252903, 0, 0), (0.0051423011217385005, 0, 0.006128355836033094, 0), (0.10388694062385119, 0, -0.015058105625302921, 1) )
+                                    }
+                                }
+                            }
+                        }
+
+                        over "RailRight"
+                        {
+                            double3 xformOp:translate = (-0.032, 0.061, -0.067)
+                        }
+
+                        over "HeelRight"
+                        {
+                            float3 xformOp:scale = (0.015, 0.013, 0.056)
+                            double3 xformOp:translate = (-0.083, 0.061, -0.095)
+                        }
+                    }
+
+                    over "Brush"
+                    {
+                        double3 xformOp:translate = (-0.28, 0.23, 0.45)
+                    }
+
+                    over "BrushSaddle"
+                    {
+                        double3 xformOp:translate = (-0.28, 0.23, 0.406)
+
+                        def Cube "DockRiser" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                            displayName = "刷头卡座调高板"
+                        )
+                        {
+                            color3f[] primvars:displayColor = [(0.3, 0.36, 0.38)]
+                            double size = 1
+                            float3 xformOp:scale = (0.055, 0.06, 0.018)
+                            double3 xformOp:translate = (0.081, 0, -0.1365)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+
+                        over "RailLeft"
+                        {
+                            double3 xformOp:translate = (-0.032, -0.061, -0.043)
+                        }
+
+                        over "HeelLeft"
+                        {
+                            float3 xformOp:scale = (0.015, 0.013, 0.08)
+                            double3 xformOp:translate = (-0.083, -0.061, -0.083)
+                        }
+
+                        over "Latch"
+                        {
+                            over "GuideRight"
+                            {
+                                double3 xformOp:translate = (0.055, 0.0325, 0.014)
+                            }
+
+                            over "Pedestal"
+                            {
+                                float3 xformOp:scale = (0.028, 0.039, 0.136)
+                                double3 xformOp:translate = (0.088, 0, -0.0535)
+                            }
+
+                            over "Lever"
+                            {
+                                over "Handle"
+                                {
+                                    float3 xformOp:scale = (0.024, 0.025, 0.008)
+                                    double3 xformOp:translate = (0.013, 0, 0.003)
+                                }
+                            }
+
+                            over "MotionColliders"
+                            {
+                                over "Step0"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023999999463558196, 0, 0, 0), (0, 0.02500000037252903, 0, 0), (0, 0, 0.00800000037997961, 0), (0.10500000004470349, 0, -0.005999999999999999, 1) )
+                                    }
+                                }
+
+                                over "Step1"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023941536671100723, 0, -0.0016741553324387188, 0), (0, 0.02500000037252903, 0, 0), (0.0005580518164590402, 0, 0.007980512781132593, 0), (0.10517760211920468, 0, -0.006914142011012513, 1) )
+                                    }
+                                }
+
+                                over "Step2"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0237664331185765, 0, -0.003340154348383303, 0), (0, 0.02500000037252903, 0, 0), (0.0011133848605634647, 0, 0.007922144926214238, 0), (0.10529100424078905, 0, -0.007838446112477662, 1) )
+                                    }
+                                }
+
+                                over "Step3"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023475541892892072, 0, -0.004989880468093703, 0), (0, 0.02500000037252903, 0, 0), (0.0016632936055442785, 0, 0.007825181177546589, 0), (0.10533965392571935, 0, -0.008768409187723833, 1) )
+                                    }
+                                }
+
+                                over "Step4"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023070280186858697, 0, -0.00661529639174458, 0), (0, 0.02500000037252903, 0, 0), (0.0022050989512725685, 0, 0.007690093932766396, 0), (0.10532331415762089, 0, -0.009699500550127981, 1) )
+                                    }
+                                }
+
+                                over "Step5"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.022552622394771397, 0, -0.008208483256342148, 0), (0, 0.02500000037252903, 0, 0), (0.002736161276566031, 0, 0.007517541323351303, 0), (0.10524206454220135, 0, -0.01062718401616546, 1) )
+                                    }
+                                }
+
+                                over "Step6"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02192509049335845, 0, -0.009761679215628668, 0), (0, 0.02500000037252903, 0, 0), (0.0032538932991580333, 0, 0.007308364008269454, 0), (0.10509630091941988, 0, -0.011546940005240145, 1) )
+                                    }
+                                }
+
+                                over "Step7"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02119074175496425, 0, -0.011267317255017208, 0), (0, 0.02500000037252903, 0, 0), (0.003755772680676748, 0, 0.007063581078373498, 0), (0.10488673343499456, 0, -0.012454287558626813, 1) )
+                                    }
+                                }
+
+                                over "Step8"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.020353153852825774, 0, -0.012718062057326071, 0), (0, 0.02500000037252903, 0, 0), (0.004239354315224155, 0, 0.006784385091492393, 0), (0.10461438308064384, 0, -0.013344806170251623, 1) )
+                                    }
+                                }
+
+                                over "Step9"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0194164074310082, 0, -0.014106845739706777, 0), (0, 0.02500000037252903, 0, 0), (0.0047022822416861974, 0, 0.006472136262409542, 0), (0.10428057671991761, 0, -0.014214157322953357, 1) )
+                                    }
+                                }
+
+                                over "Step10"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.018385066223917213, 0, -0.0154269022876588, 0), (0, 0.02500000037252903, 0, 0), (0.0051423011217385005, 0, 0.006128355836033094, 0), (0.10388694062385119, 0, -0.015058105625302921, 1) )
+                                    }
+                                }
+                            }
+                        }
+
+                        over "RailRight"
+                        {
+                            double3 xformOp:translate = (-0.032, 0.061, -0.043)
+                        }
+
+                        over "HeelRight"
+                        {
+                            float3 xformOp:scale = (0.015, 0.013, 0.08)
+                            double3 xformOp:translate = (-0.083, 0.061, -0.083)
+                        }
+                    }
+
+                    over "VanityClothSaddle"
+                    {
+                        over "Latch"
+                        {
+                            over "Pedestal"
+                            {
+                                float3 xformOp:scale = (0.028, 0.024, 0.136)
+                                double3 xformOp:translate = (0.088, -0.075, -0.0535)
+                            }
+
+                            over "Lever"
+                            {
+                                over "Handle"
+                                {
+                                    float3 xformOp:scale = (0.024, 0.025, 0.008)
+                                    double3 xformOp:translate = (0.013, -0.046, 0.003)
+                                }
+                            }
+
+                            over "MotionColliders"
+                            {
+                                over "Step0"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023999999463558196, 0, 0, 0), (0, 0.02500000037252903, 0, 0), (0, 0, 0.00800000037997961, 0), (0.10500000004470349, -0.046, -0.005999999999999999, 1) )
+                                    }
+                                }
+
+                                over "Step1"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023941536671100723, 0, -0.0016741553324387188, 0), (0, 0.02500000037252903, 0, 0), (0.0005580518164590402, 0, 0.007980512781132593, 0), (0.10517760211920468, -0.046, -0.006914142011012513, 1) )
+                                    }
+                                }
+
+                                over "Step2"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0237664331185765, 0, -0.003340154348383303, 0), (0, 0.02500000037252903, 0, 0), (0.0011133848605634647, 0, 0.007922144926214238, 0), (0.10529100424078905, -0.046, -0.007838446112477662, 1) )
+                                    }
+                                }
+
+                                over "Step3"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023475541892892072, 0, -0.004989880468093703, 0), (0, 0.02500000037252903, 0, 0), (0.0016632936055442785, 0, 0.007825181177546589, 0), (0.10533965392571935, -0.046, -0.008768409187723833, 1) )
+                                    }
+                                }
+
+                                over "Step4"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.023070280186858697, 0, -0.00661529639174458, 0), (0, 0.02500000037252903, 0, 0), (0.0022050989512725685, 0, 0.007690093932766396, 0), (0.10532331415762089, -0.046, -0.009699500550127981, 1) )
+                                    }
+                                }
+
+                                over "Step5"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.022552622394771397, 0, -0.008208483256342148, 0), (0, 0.02500000037252903, 0, 0), (0.002736161276566031, 0, 0.007517541323351303, 0), (0.10524206454220135, -0.046, -0.01062718401616546, 1) )
+                                    }
+                                }
+
+                                over "Step6"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02192509049335845, 0, -0.009761679215628668, 0), (0, 0.02500000037252903, 0, 0), (0.0032538932991580333, 0, 0.007308364008269454, 0), (0.10509630091941988, -0.046, -0.011546940005240145, 1) )
+                                    }
+                                }
+
+                                over "Step7"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.02119074175496425, 0, -0.011267317255017208, 0), (0, 0.02500000037252903, 0, 0), (0.003755772680676748, 0, 0.007063581078373498, 0), (0.10488673343499456, -0.046, -0.012454287558626813, 1) )
+                                    }
+                                }
+
+                                over "Step8"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.020353153852825774, 0, -0.012718062057326071, 0), (0, 0.02500000037252903, 0, 0), (0.004239354315224155, 0, 0.006784385091492393, 0), (0.10461438308064384, -0.046, -0.013344806170251623, 1) )
+                                    }
+                                }
+
+                                over "Step9"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.0194164074310082, 0, -0.014106845739706777, 0), (0, 0.02500000037252903, 0, 0), (0.0047022822416861974, 0, 0.006472136262409542, 0), (0.10428057671991761, -0.046, -0.014214157322953357, 1) )
+                                    }
+                                }
+
+                                over "Step10"
+                                {
+                                    over "Handle"
+                                    {
+                                        matrix4d xformOp:transform = ( (0.018385066223917213, 0, -0.0154269022876588, 0), (0, 0.02500000037252903, 0, 0), (0.0051423011217385005, 0, 0.006128355836033094, 0), (0.10388694062385119, -0.046, -0.015058105625302921, 1) )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                def "VacuumAssembly"
+                {
+                    def Mesh "ToolIntakeHose" (
+                        displayName = "Innerscene 波纹吸尘软管"
+                        prepend references = @./innerscene_vacuum_parts.usdc@</Hose>
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        def "DetachableTools"
+        {
+            def "Vacuum"
+            {
+                point3f physics:centerOfMass = (0, 0.058, 0.075)
+                float3 physics:diagonalInertia = (0.001, 0.0036, 0.0036)
+                float physics:mass = 0.35
+
+                over "Rib0" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.073)
+                }
+
+                over "Rib1" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.076)
+                }
+
+                over "Rib2" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.079)
+                }
+
+                over "Rib3" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.08199999999999999)
+                }
+
+                over "Rib4" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.08499999999999999)
+                }
+
+                over "Rib5" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.088)
+                }
+
+                over "Rib6" (
+                    active = false
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.091)
+                }
+
+                over "Nozzle"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "Lip"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "Inlet"
+                {
+                    token visibility = "invisible"
+                }
+
+                over "WorkingFace"
+                {
+                    double height = 0.181
+                    double radius = 0.0095
+                    double3 xformOp:translate = (0, 0.086, 0.1035)
+                }
+
+                over "WorkingFaceExtended"
+                {
+                    double height = 0.181
+                    double radius = 0.0095
+                    double3 xformOp:translate = (0, 0.086, 0.2185)
+                }
+
+                over "BodyColliders"
+                {
+                    over "Nozzle"
+                    {
+                        matrix4d xformOp:transform = ( (0.1953, 0, 0, 0), (0, 0.022, 0, 0), (0, 0, 0.031, 0), (0.0, 0.086, 0.0890, 1) )
+                    }
+
+                    over "NozzleExtended"
+                    {
+                        matrix4d xformOp:transform = ( (0.1953, 0, 0, 0), (0, 0.022, 0, 0), (0, 0, 0.031, 0), (0.0, 0.086, 0.2040, 1) )
+                    }
+
+                    over "Lip"
+                    {
+                        matrix4d xformOp:transform = ( (0.1992, 0, 0, 0), (0, 0.022, 0, 0), (0, 0, 0.012, 0), (0.0, 0.086, 0.1070, 1) )
+                    }
+
+                    over "LipExtended"
+                    {
+                        matrix4d xformOp:transform = ( (0.1992, 0, 0, 0), (0, 0.022, 0, 0), (0, 0, 0.012, 0), (0.0, 0.086, 0.2220, 1) )
+                    }
+
+                    over "Inlet"
+                    {
+                        matrix4d xformOp:transform = ( (0.1939, 0, 0, 0), (0, 0.018, 0, 0), (0, 0, 0.0008, 0), (0.0, 0.086, 0.1126, 1) )
+                    }
+
+                    over "InletExtended"
+                    {
+                        matrix4d xformOp:transform = ( (0.1939, 0, 0, 0), (0, 0.018, 0, 0), (0, 0, 0.0008, 0), (0.0, 0.086, 0.2276, 1) )
+                    }
+
+                    def Cylinder "Neck" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                        displayName = "地刷上出接管碰撞体"
+                    )
+                    {
+                        uniform token axis = "Y"
+                        double height = 0.0405
+                        bool physics:collisionEnabled = 1
+                        float physxCollision:contactOffset = 0.001
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0158
+                        token visibility = "invisible"
+                        quatf xformOp:orient = (0.79863551, -0.60181502, 0, 0)
+                        double3 xformOp:translate = (0, 0.056251, 0.056049)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                    }
+
+                    def Cube "MountBridge" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                        displayName = "地刷上端共用承托座碰撞体"
+                    )
+                    {
+                        double size = 1
+                        bool physics:collisionEnabled = 1
+                        float physxCollision:contactOffset = 0.001
+                        float physxCollision:restOffset = 0
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.037, 0.090, 0.014)
+                        double3 xformOp:translate = (0, 0.036, 0.073)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cylinder "NeckExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                        displayName = "地刷上出接管碰撞体"
+                    )
+                    {
+                        uniform token axis = "Y"
+                        double height = 0.0405
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.001
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0158
+                        token visibility = "invisible"
+                        quatf xformOp:orient = (0.79863551, -0.60181502, 0, 0)
+                        double3 xformOp:translate = (0, 0.056251, 0.171049)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                    }
+
+                    def Cube "MountBridgeExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                        displayName = "地刷上端共用承托座碰撞体"
+                    )
+                    {
+                        double size = 1
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.001
+                        float physxCollision:restOffset = 0
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.037, 0.090, 0.014)
+                        double3 xformOp:translate = (0, 0.036, 0.188)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    over "ShaftExtended"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.1355)
+                    }
+
+                    over "CrossFeed" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "Elbow" (
+                        displayName = "直筒工具杆"
+                    )
+                    {
+                        double height = 0.05500000000000001
+                        double radius = 0.0105
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0545, 1) )
+                    }
+                }
+
+                over "CrossFeed" (
+                    active = false
+                )
+                {
+                }
+
+                over "Elbow" (
+                    displayName = "直筒工具杆"
+                )
+                {
+                    double height = 0.05500000000000001
+                    double radius = 0.0105
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0, 0, 0.0545)
+                }
+
+                over "SaddleEarLeft"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, -0.021, 0.04)
+                }
+
+                over "SaddleEarRight"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, 0.021, 0.04)
+                }
+
+                def Mesh "FloorNozzle" (
+                    displayName = "Innerscene 地刷与上出接管"
+                    prepend references = @./innerscene_vacuum_parts.usdc@</FloorNozzle>
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            over "VanityCloth"
+            {
+                point3f physics:centerOfMass = (0, 0, 0.038)
+
+                over "Holder"
+                {
+                    double3 xformOp:translate = (0, 0, 0.08358300000000003)
+                }
+
+                over "WorkingFace"
+                {
+                    double3 xformOp:translate = (0, 0, 0.09158300000000003)
+                }
+
+                over "Seam0"
+                {
+                    double3 xformOp:translate = (0, -0.004, 0.08758300000000004)
+                }
+
+                over "Seam1"
+                {
+                    double3 xformOp:translate = (0, 0, 0.08758300000000004)
+                }
+
+                over "Seam2"
+                {
+                    double3 xformOp:translate = (0, 0.004, 0.08758300000000004)
+                }
+
+                over "WorkingFaceExtended"
+                {
+                    double3 xformOp:translate = (0, 0, 0.20658300000000002)
+                }
+
+                over "BodyColliders"
+                {
+                    over "Holder"
+                    {
+                        matrix4d xformOp:transform = ( (0.13911999762058258, 0, 0, 0), (0, 0.04230000078678131, 0, 0), (0, 0, 0.013000000268220901, 0), (0, 0, 0.08358300000000003, 1) )
+                    }
+
+                    over "ShaftExtended"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.138083)
+                    }
+
+                    over "CrossFeed" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "OffsetStem" (
+                        displayName = "直筒工具杆"
+                    )
+                    {
+                        double height = 0.05500000000000001
+                        double radius = 0.009
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0545, 1) )
+                    }
+                }
+
+                over "CrossFeed" (
+                    active = false
+                )
+                {
+                }
+
+                over "OffsetStem" (
+                    displayName = "直筒工具杆"
+                )
+                {
+                    double height = 0.05500000000000001
+                    double radius = 0.009
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0, 0, 0.0545)
+                }
+
+                over "SaddleEarLeft"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, -0.021, 0.04)
+                }
+
+                over "SaddleEarRight"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, 0.021, 0.04)
+                }
+            }
+
+            over "ToiletCloth"
+            {
+                point3f physics:centerOfMass = (0, 0, 0.038)
+
+                over "Holder"
+                {
+                    double3 xformOp:translate = (0, 0, 0.067)
+                }
+
+                over "WorkingFace"
+                {
+                    double3 xformOp:translate = (0, 0, 0.078583)
+                }
+
+                over "WorkingFaceExtended"
+                {
+                    double3 xformOp:translate = (0, 0, 0.14458300000000002)
+                }
+
+                over "BodyColliders"
+                {
+                    over "Holder"
+                    {
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.067, 1) )
+                    }
+
+                    over "ShaftExtended"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.10608300000000001)
+                    }
+
+                    over "CrossFeed" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "OffsetStem" (
+                        displayName = "直筒工具杆"
+                    )
+                    {
+                        double height = 0.044
+                        double radius = 0.008
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.048999999999999995, 1) )
+                    }
+                }
+
+                over "CrossFeed" (
+                    active = false
+                )
+                {
+                }
+
+                over "OffsetStem" (
+                    displayName = "直筒工具杆"
+                )
+                {
+                    double height = 0.044
+                    double radius = 0.008
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0, 0, 0.048999999999999995)
+                }
+
+                over "SaddleEarLeft"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, -0.021, 0.04)
+                }
+
+                over "SaddleEarRight"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, 0.021, 0.04)
+                }
+            }
+
+            over "Brush"
+            {
+                point3f physics:centerOfMass = (0, 0, 0.046)
+                double3 xformOp:translate = (-0.28, 0.23, 0.7605)
+
+                over "HeadSocket"
+                {
+                    double3 xformOp:translate = (0, 0, 0.144)
+                }
+
+                over "DisposableHead"
+                {
+                    over "Backing"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.152)
+                    }
+
+                    over "BristleBand0"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.157)
+                    }
+
+                    over "BristleBand1"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.161)
+                    }
+
+                    over "BristleBand2"
+                    {
+                        double3 xformOp:translate = (0, 0, 0.165)
+                    }
+                }
+
+                over "WorkingFace"
+                {
+                    double3 xformOp:translate = (0, 0, 0.153)
+                }
+
+                over "BodyColliders"
+                {
+                    over "HeadSocket"
+                    {
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.144, 1) )
+                    }
+
+                    over "CrossFeed" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "Wand" (
+                        displayName = "直筒工具杆"
+                    )
+                    {
+                        double height = 0.113
+                        double radius = 0.01
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0835, 1) )
+                    }
+                }
+
+                over "CrossFeed" (
+                    active = false
+                )
+                {
+                }
+
+                over "Wand" (
+                    displayName = "直筒工具杆"
+                )
+                {
+                    double height = 0.113
+                    double radius = 0.01
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0, 0, 0.0835)
+                }
+
+                over "SaddleEarLeft"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, -0.021, 0.04)
+                }
+
+                over "SaddleEarRight"
+                {
+                    float3 xformOp:scale = (0.032, 0.031, 0.008)
+                    double3 xformOp:translate = (0, 0.021, 0.04)
+                }
+            }
+
+            over "VanityPad"
+            {
+                double3 xformOp:translate = (-0.23, -0.07800000000000003, 0.5329169945716858)
+            }
+        }
+
+        over "ToolLatches"
+        {
+            over "BrushRack"
+            {
+                point3f physics:localPos0 = (-0.28, 0.23, 0.74)
+            }
+
+            over "BrushRackPivot"
+            {
+                point3f physics:localPos0 = (-0.225, 0.23, 0.71)
+            }
+
+            over "VanityPadGimbal"
+            {
+                point3f physics:localPos0 = (0, 0, 0.212583)
+            }
+        }
+    }
+}
+

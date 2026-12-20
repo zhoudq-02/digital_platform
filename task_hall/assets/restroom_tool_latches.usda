@@ -1,0 +1,820 @@
+#usda 1.0
+
+def "World"
+{
+    def "Robot"
+    {
+        def "DetachableTools" (
+            displayName = "可拆卸清洁工具"
+        )
+        {
+            def Material "ToolContact" (
+                prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+            )
+            {
+                float physics:dynamicFriction = 0.22
+                float physics:staticFriction = 0.27
+                float physxMaterial:compliantContactDamping = 4
+                float physxMaterial:compliantContactStiffness = 1400
+            }
+
+            def Xform "Vacuum" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "PhysxRigidBodyAPI"]
+                displayName = "吸头 · 黑色扁嘴"
+                prepend inherits = </CleaningToolModels/Vacuum>
+            )
+            {
+                point3f physics:centerOfMass = (-0.018, 0, 0.038)
+                float3 physics:diagonalInertia = (0.00025, 0.00032, 0.0002)
+                float physics:mass = 0.2
+                bool physics:rigidBodyEnabled = 1
+                float physxContactReport:threshold = 0
+                int physxRigidBody:solverPositionIterationCount = 24
+                token visibility = "inherited"
+                quatd xformOp:orient = (6.123233995736766e-17, 1, 0, 0)
+                double3 xformOp:translate = (-0.23, -0.229, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                # Rounded ends give the flat nozzle clearance over curved ceramic.
+                def Capsule "WorkingFace" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double radius = 0.018
+                    double height = 0.060
+                    token visibility = "invisible"
+                    double3 xformOp:translate = (-0.065714, 0, 0.090)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                }
+
+                def Capsule "WorkingFaceExtended" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double radius = 0.018
+                    double height = 0.060
+                    token visibility = "invisible"
+                    double3 xformOp:translate = (-0.065714, 0, 0.205)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                }
+
+                def Xform "BodyColliders"
+                {
+                    def Cylinder "Elbow" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.039
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0105
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0445, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "CrossFeed" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.06740422684075532
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0105
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.22253796064490672, 0, 0.9749240257948338, 0), (0, 1, 0, 0), (-0.9749240257948338, 0, 0.22253796064490672, 0), (-0.032857, 0, 0.07150000000000001, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShankCollar" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.01344
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.058, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "Nozzle" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.07400000095367432, 0, 0, 0), (0, 0.039000000804662704, 0, 0), (0, 0, 0.02800000086426735, 0), (-0.06571400000000001, 0, 0.08399999999999999, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "NozzleExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.07400000095367432, 0, 0, 0), (0, 0.039000000804662704, 0, 0), (0, 0, 0.02800000086426735, 0), (-0.06571400000000001, 0, 0.199, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "Lip" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.10000000149011612, 0, 0, 0), (0, 0.04500000178813934, 0, 0), (0, 0, 0.017999999225139618, 0), (-0.06571400000000001, 0, 0.09999999999999999, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "LipExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.10000000149011612, 0, 0, 0), (0, 0.04500000178813934, 0, 0), (0, 0, 0.017999999225139618, 0), (-0.06571400000000001, 0, 0.215, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "Inlet" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.07800000160932541, 0, 0, 0), (0, 0.017000000923871994, 0, 0), (0, 0, 0.0007999999797903001, 0), (-0.06571400000000001, 0, 0.10959999999999999, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "InletExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.07800000160932541, 0, 0, 0), (0, 0.017000000923871994, 0, 0), (0, 0, 0.0007999999797903001, 0), (-0.06571400000000001, 0, 0.2246, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShaftExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.115
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0095
+                        token visibility = "invisible"
+                        double3 xformOp:translate = (-0.065714, 0, 0.1355)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+                }
+            }
+
+            def Xform "VanityCloth" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "PhysxRigidBodyAPI"]
+                displayName = "洗手台抹布 · 绿色长条"
+                prepend inherits = </CleaningToolModels/VanityCloth>
+            )
+            {
+                point3f physics:centerOfMass = (-0.018, 0, 0.038)
+                float3 physics:diagonalInertia = (0.00025, 0.00032, 0.0002)
+                float physics:mass = 0.13
+                bool physics:rigidBodyEnabled = 1
+                float physxContactReport:threshold = 0
+                int physxRigidBody:solverPositionIterationCount = 24
+                token visibility = "inherited"
+                quatd xformOp:orient = (6.123233995736766e-17, 1, 0, 0)
+                double3 xformOp:translate = (-0.23, -0.078, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                over "WorkingFace" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                }
+
+                def Cube "WorkingFaceExtended" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                    color3f[] primvars:displayColor = [(0.35, 0.76, 0.62)]
+                    double size = 1
+                    token visibility = "invisible"
+                    float3 xformOp:scale = (0.148, 0.047, 0.012)
+                    double3 xformOp:translate = (-0.06571400000000001, 0, 0.20658300000000002)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Xform "BodyColliders"
+                {
+                    def Cylinder "OffsetStem" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.039
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.009
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0445, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "CrossFeed" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.06813464460903865
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.009
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.26418273649569113, 0, 0.9644726443697862, 0), (0, 1, 0, 0), (-0.9644726443697862, 0, 0.26418273649569113, 0), (-0.032857, 0, 0.07300000000000001, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShankCollar" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.011519999999999999
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.058, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cube "Holder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double size = 1
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.13911999762058258, 0, 0, 0), (0, 0.04230000078678131, 0, 0), (0, 0, 0.013000000268220901, 0), (-0.06571400000000001, 0, 0.08358300000000003, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShaftExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.115
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0095
+                        token visibility = "invisible"
+                        double3 xformOp:translate = (-0.065714, 0, 0.138083)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+                }
+            }
+
+            def Xform "ToiletCloth" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "PhysxRigidBodyAPI"]
+                displayName = "便器专用抹布 · 橙色圆头"
+                prepend inherits = </CleaningToolModels/ToiletCloth>
+            )
+            {
+                point3f physics:centerOfMass = (-0.018, 0, 0.038)
+                float3 physics:diagonalInertia = (0.00025, 0.00032, 0.0002)
+                float physics:mass = 0.12
+                bool physics:rigidBodyEnabled = 1
+                float physxContactReport:threshold = 0
+                int physxRigidBody:solverPositionIterationCount = 24
+                token visibility = "inherited"
+                quatd xformOp:orient = (6.123233995736766e-17, 1, 0, 0)
+                double3 xformOp:translate = (-0.27, 0.078, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                over "WorkingFace" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                }
+
+                def Sphere "WorkingFaceExtended" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                    color3f[] primvars:displayColor = [(0.84, 0.39, 0.21)]
+                    double radius = 0.028
+                    token visibility = "invisible"
+                    double3 xformOp:translate = (-0.065714, 0, 0.14458300000000002)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Xform "BodyColliders"
+                {
+                    def Cylinder "OffsetStem" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.039
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.008
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0445, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "CrossFeed" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.06590394370597255
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.008
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.07586806447728356, 0, 0.9971178650452869, 0), (0, 1, 0, 0), (-0.9971178650452869, 0, 0.07586806447728356, 0), (-0.032857, 0, 0.0665, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShankCollar" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.01024
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.058, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "Holder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.012
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.025
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.065714, 0, 0.067, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShaftExtended" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.075
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0095
+                        token visibility = "invisible"
+                        double3 xformOp:translate = (-0.065714, 0, 0.10608300000000001)
+                        uniform token[] xformOpOrder = ["xformOp:translate"]
+                    }
+                }
+            }
+
+            def Xform "Brush" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "PhysxRigidBodyAPI"]
+                displayName = "一次性便池刷 · 蓝色圆头"
+                prepend inherits = </CleaningToolModels/Brush>
+            )
+            {
+                point3f physics:centerOfMass = (-0.018, 0, 0.038)
+                float3 physics:diagonalInertia = (0.00025, 0.00032, 0.0002)
+                float physics:mass = 0.115
+                bool physics:rigidBodyEnabled = 1
+                float physxContactReport:threshold = 0
+                int physxRigidBody:solverPositionIterationCount = 24
+                token visibility = "inherited"
+                quatd xformOp:orient = (6.123233995736766e-17, 1, 0, 0)
+                double3 xformOp:translate = (-0.28, 0.23, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                over "WorkingFace" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/Robot/DetachableTools/ToolContact>
+                    bool physics:collisionEnabled = 0
+                    float physxCollision:contactOffset = 0.002
+                    float physxCollision:restOffset = 0
+                }
+
+                def Xform "BodyColliders"
+                {
+                    def Cylinder "Wand" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.039
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.01
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0445, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "CrossFeed" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.08197151819992113
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.01
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (0.5977686727237099, 0, 0.8016686434619569, 0), (0, 1, 0, 0), (-0.8016686434619569, 0, 0.5977686727237099, 0), (-0.032857, 0, 0.0885, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "ShankCollar" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.008
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.0128
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.058, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Cylinder "HeadSocket" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        double height = 0.016
+                        bool physics:collisionEnabled = 0
+                        float physxCollision:contactOffset = 0.002
+                        float physxCollision:restOffset = 0
+                        double radius = 0.013
+                        token visibility = "invisible"
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.06571400000000001, 0, 0.119, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+        }
+
+        def "ToolLatches" (
+            displayName = "快换卡扣物理锁止"
+        )
+        {
+            def PhysicsFixedJoint "VacuumRack"
+            {
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/Vacuum>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.23, -0.229, 0.725)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "VacuumRackPivot"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/Vacuum>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (-0.175, -0.229, 0.695)
+                point3f physics:localPos1 = (0.055, 0, 0.030)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -49
+                float physics:upperLimit = 49
+            }
+
+            def PhysicsFixedJoint "VacuumWrist"
+            {
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/Vacuum>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0, 0.062, 0.177)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "VacuumReleaseHinge"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/Vacuum>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0.034, 0.062, 0.177)
+                point3f physics:localPos1 = (0.034, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -24
+                float physics:upperLimit = 24
+            }
+
+            def PhysicsFixedJoint "VanityClothRack"
+            {
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/VanityCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.23, -0.078, 0.725)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "VanityClothRackPivot"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/VanityCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (-0.175, -0.078, 0.695)
+                point3f physics:localPos1 = (0.055, 0, 0.030)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -49
+                float physics:upperLimit = 49
+            }
+
+            def PhysicsFixedJoint "VanityClothWrist"
+            {
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/VanityCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0, 0.062, 0.177)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "VanityClothReleaseHinge"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/VanityCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0.034, 0.062, 0.177)
+                point3f physics:localPos1 = (0.034, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -24
+                float physics:upperLimit = 24
+            }
+
+            def PhysicsFixedJoint "ToiletClothRack"
+            {
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/ToiletCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.27, 0.078, 0.725)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "ToiletClothRackPivot"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/ToiletCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (-0.215, 0.078, 0.695)
+                point3f physics:localPos1 = (0.055, 0, 0.030)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -49
+                float physics:upperLimit = 49
+            }
+
+            def PhysicsFixedJoint "ToiletClothWrist"
+            {
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/ToiletCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0, 0.062, 0.177)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "ToiletClothReleaseHinge"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/ToiletCloth>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0.034, 0.062, 0.177)
+                point3f physics:localPos1 = (0.034, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -24
+                float physics:upperLimit = 24
+            }
+
+            def PhysicsFixedJoint "BrushRack"
+            {
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/Brush>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.28, 0.23, 0.725)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "BrushRackPivot"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/DetachableTools/Brush>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (-0.225, 0.23, 0.695)
+                point3f physics:localPos1 = (0.055, 0, 0.030)
+                quatf physics:localRot0 = (0, 1, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -49
+                float physics:upperLimit = 49
+            }
+
+            def PhysicsFixedJoint "BrushWrist"
+            {
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/Brush>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0, 0.062, 0.177)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "BrushReleaseHinge"
+            {
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/Arm/gripper_base_link>
+                rel physics:body1 = </World/Robot/DetachableTools/Brush>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 0
+                point3f physics:localPos0 = (0.034, 0.062, 0.177)
+                point3f physics:localPos1 = (0.034, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -24
+                float physics:upperLimit = 24
+            }
+        }
+
+        over "Arm"
+        {
+            over "gripper_base_link"
+            {
+            }
+        }
+
+        over "Base"
+        {
+            over "chassis"
+            {
+                over "CleaningToolRack"
+                {
+                    over "Vacuum"
+                    {
+                        token visibility = "invisible"
+                    }
+
+                    over "VanityCloth"
+                    {
+                        token visibility = "invisible"
+                    }
+
+                    over "ToiletCloth"
+                    {
+                        token visibility = "invisible"
+                    }
+
+                    over "Brush"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+            }
+        }
+    }
+}
+

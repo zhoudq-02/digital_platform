@@ -1,0 +1,652 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def "Robot"
+    {
+        def Xform "RackCamJaws" (
+            displayName = "工具触发的被动卡扣夹臂"
+        )
+        {
+            def Scope "Looks"
+            {
+                def Material "Nylon"
+                {
+                    token outputs:surface.connect = </World/Robot/RackCamJaws/Looks/Nylon/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.034, 0.041, 0.046)
+                        float inputs:roughness = 0.48
+                        token outputs:surface
+                    }
+                }
+
+                def Material "CamRubber"
+                {
+                    token outputs:surface.connect = </World/Robot/RackCamJaws/Looks/CamRubber/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.023, 0.031, 0.027)
+                        float inputs:roughness = 0.74
+                        token outputs:surface
+                    }
+                }
+
+                def Material "CamContact" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.04
+                    float physics:restitution = 0
+                    float physics:staticFriction = 0.07
+                }
+            }
+
+            def Xform "Vacuum"
+            {
+                def Xform "LeftJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "左侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, -0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, -0.7071067811865475)
+                    double3 xformOp:translate = (-0.267, -0.199, 0.6964999999999999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.011, -0.0048), (0.059, 0.0072, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.008, -0.007, -0.0048), (-0.002, -0.01, -0.0048), (0.013, -0.011, -0.0048), (0.032, -0.01, -0.0048), (0.049, -0.007, -0.0048), (0.057, 0, -0.0048), (0.059, 0.0072, -0.0048), (0.005, 0.0072, -0.0048), (-0.007, 0.006, -0.0048), (-0.009, -0.002, -0.0048), (-0.008, -0.007, 0.0048), (-0.002, -0.01, 0.0048), (0.013, -0.011, 0.0048), (0.032, -0.01, 0.0048), (0.049, -0.007, 0.0048), (0.057, 0, 0.0048), (0.059, 0.0072, 0.0048), (0.005, 0.0072, 0.0048), (-0.007, 0.006, 0.0048), (-0.009, -0.002, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.004, -0.0108), (0.049, 0.0249, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, 0.0249, 0.0013), (0.02, 0.008, 0.0108), (0.02, -0.004, 0.0108), (0.02, -0.004, -0.0108), (0.02, 0.008, -0.0108), (0.02, 0.0249, -0.0013), (0.049, 0.0249, 0.0013), (0.049, 0.008, 0.0108), (0.049, -0.004, 0.0108), (0.049, -0.004, -0.0108), (0.049, 0.008, -0.0108), (0.049, 0.0249, -0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+
+                def Xform "RightJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "右侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, 0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, -0.7071067811865475)
+                    double3 xformOp:translate = (-0.193, -0.199, 0.6964999999999999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.0072, -0.0048), (0.059, 0.011, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.009, 0.002, -0.0048), (-0.007, -0.006, -0.0048), (0.005, -0.0072, -0.0048), (0.059, -0.0072, -0.0048), (0.057, 0, -0.0048), (0.049, 0.007, -0.0048), (0.032, 0.01, -0.0048), (0.013, 0.011, -0.0048), (-0.002, 0.01, -0.0048), (-0.008, 0.007, -0.0048), (-0.009, 0.002, 0.0048), (-0.007, -0.006, 0.0048), (0.005, -0.0072, 0.0048), (0.059, -0.0072, 0.0048), (0.057, 0, 0.0048), (0.049, 0.007, 0.0048), (0.032, 0.01, 0.0048), (0.013, 0.011, 0.0048), (-0.002, 0.01, 0.0048), (-0.008, 0.007, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.0249, -0.0108), (0.049, 0.004, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, -0.0249, -0.0013), (0.02, -0.008, -0.0108), (0.02, 0.004, -0.0108), (0.02, 0.004, 0.0108), (0.02, -0.008, 0.0108), (0.02, -0.0249, 0.0013), (0.049, -0.0249, -0.0013), (0.049, -0.008, -0.0108), (0.049, 0.004, -0.0108), (0.049, 0.004, 0.0108), (0.049, -0.008, 0.0108), (0.049, -0.0249, 0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+            }
+
+            def Xform "ToiletCloth"
+            {
+                def Xform "LeftJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "左侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, -0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+                    double3 xformOp:translate = (-0.23300000000000004, 0.047999999999999994, 0.6964999999999999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.011, -0.0048), (0.059, 0.0072, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.008, -0.007, -0.0048), (-0.002, -0.01, -0.0048), (0.013, -0.011, -0.0048), (0.032, -0.01, -0.0048), (0.049, -0.007, -0.0048), (0.057, 0, -0.0048), (0.059, 0.0072, -0.0048), (0.005, 0.0072, -0.0048), (-0.007, 0.006, -0.0048), (-0.009, -0.002, -0.0048), (-0.008, -0.007, 0.0048), (-0.002, -0.01, 0.0048), (0.013, -0.011, 0.0048), (0.032, -0.01, 0.0048), (0.049, -0.007, 0.0048), (0.057, 0, 0.0048), (0.059, 0.0072, 0.0048), (0.005, 0.0072, 0.0048), (-0.007, 0.006, 0.0048), (-0.009, -0.002, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.004, -0.0108), (0.049, 0.025, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, 0.025, 0.0013), (0.02, 0.008, 0.0108), (0.02, -0.004, 0.0108), (0.02, -0.004, -0.0108), (0.02, 0.008, -0.0108), (0.02, 0.025, -0.0013), (0.049, 0.025, 0.0013), (0.049, 0.008, 0.0108), (0.049, -0.004, 0.0108), (0.049, -0.004, -0.0108), (0.049, 0.008, -0.0108), (0.049, 0.025, -0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+
+                def Xform "RightJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "右侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, 0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+                    double3 xformOp:translate = (-0.30700000000000005, 0.04800000000000001, 0.6964999999999999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.0072, -0.0048), (0.059, 0.011, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.009, 0.002, -0.0048), (-0.007, -0.006, -0.0048), (0.005, -0.0072, -0.0048), (0.059, -0.0072, -0.0048), (0.057, 0, -0.0048), (0.049, 0.007, -0.0048), (0.032, 0.01, -0.0048), (0.013, 0.011, -0.0048), (-0.002, 0.01, -0.0048), (-0.008, 0.007, -0.0048), (-0.009, 0.002, 0.0048), (-0.007, -0.006, 0.0048), (0.005, -0.0072, 0.0048), (0.059, -0.0072, 0.0048), (0.057, 0, 0.0048), (0.049, 0.007, 0.0048), (0.032, 0.01, 0.0048), (0.013, 0.011, 0.0048), (-0.002, 0.01, 0.0048), (-0.008, 0.007, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.025, -0.0108), (0.049, 0.004, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, -0.025, -0.0013), (0.02, -0.008, -0.0108), (0.02, 0.004, -0.0108), (0.02, 0.004, 0.0108), (0.02, -0.008, 0.0108), (0.02, -0.025, 0.0013), (0.049, -0.025, -0.0013), (0.049, -0.008, -0.0108), (0.049, 0.004, -0.0108), (0.049, 0.004, 0.0108), (0.049, -0.008, 0.0108), (0.049, -0.025, 0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+            }
+
+            def Xform "Brush"
+            {
+                def Xform "LeftJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "左侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, -0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+                    double3 xformOp:translate = (-0.24300000000000005, 0.2, 0.691)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.011, -0.0048), (0.059, 0.0072, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.008, -0.007, -0.0048), (-0.002, -0.01, -0.0048), (0.013, -0.011, -0.0048), (0.032, -0.01, -0.0048), (0.049, -0.007, -0.0048), (0.057, 0, -0.0048), (0.059, 0.0072, -0.0048), (0.005, 0.0072, -0.0048), (-0.007, 0.006, -0.0048), (-0.009, -0.002, -0.0048), (-0.008, -0.007, 0.0048), (-0.002, -0.01, 0.0048), (0.013, -0.011, 0.0048), (0.032, -0.01, 0.0048), (0.049, -0.007, 0.0048), (0.057, 0, 0.0048), (0.059, 0.0072, 0.0048), (0.005, 0.0072, 0.0048), (-0.007, 0.006, 0.0048), (-0.009, -0.002, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.004, -0.0108), (0.049, 0.025, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, 0.025, 0.0013), (0.02, 0.008, 0.0108), (0.02, -0.004, 0.0108), (0.02, -0.004, -0.0108), (0.02, 0.008, -0.0108), (0.02, 0.025, -0.0013), (0.049, 0.025, 0.0013), (0.049, 0.008, 0.0108), (0.049, -0.004, 0.0108), (0.049, -0.004, -0.0108), (0.049, 0.008, -0.0108), (0.049, 0.025, -0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+
+                def Xform "RightJaw" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "PhysxContactReportAPI"]
+                    displayName = "右侧弹簧夹臂"
+                )
+                {
+                    point3f physics:centerOfMass = (0.022, 0.003, 0)
+                    float3 physics:diagonalInertia = (0.0000022, 0.0000055, 0.0000065)
+                    float physics:mass = 0.018
+                    bool physics:rigidBodyEnabled = 1
+                    custom float physxContactReport:threshold = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    custom int physxRigidBody:solverPositionIterationCount = 16
+                    custom int physxRigidBody:solverVelocityIterationCount = 4
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+                    double3 xformOp:translate = (-0.31700000000000006, 0.2, 0.691)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Mesh "JawSpineCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(-0.009, -0.0072, -0.0048), (0.059, 0.011, 0.0048)]
+                        int[] faceVertexCounts = [10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10]
+                        int[] faceVertexIndices = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 11, 10, 1, 2, 12, 11, 2, 3, 13, 12, 3, 4, 14, 13, 4, 5, 15, 14, 5, 6, 16, 15, 6, 7, 17, 16, 7, 8, 18, 17, 8, 9, 19, 18, 9, 0, 10, 19, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/Nylon>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(-0.009, 0.002, -0.0048), (-0.007, -0.006, -0.0048), (0.005, -0.0072, -0.0048), (0.059, -0.0072, -0.0048), (0.057, 0, -0.0048), (0.049, 0.007, -0.0048), (0.032, 0.01, -0.0048), (0.013, 0.011, -0.0048), (-0.002, 0.01, -0.0048), (-0.008, 0.007, -0.0048), (-0.009, 0.002, 0.0048), (-0.007, -0.006, 0.0048), (0.005, -0.0072, 0.0048), (0.059, -0.0072, 0.0048), (0.057, 0, 0.0048), (0.049, 0.007, 0.0048), (0.032, 0.01, 0.0048), (0.013, 0.011, 0.0048), (-0.002, 0.01, 0.0048), (-0.008, 0.007, 0.0048)]
+                        uniform token subdivisionScheme = "none"
+                    }
+
+                    def Mesh "CamPadCollider" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        float3[] extent = [(0.02, -0.025, -0.0108), (0.049, 0.004, 0.0108)]
+                        int[] faceVertexCounts = [6, 4, 4, 4, 4, 4, 4, 6]
+                        int[] faceVertexIndices = [5, 4, 3, 2, 1, 0, 0, 1, 7, 6, 1, 2, 8, 7, 2, 3, 9, 8, 3, 4, 10, 9, 4, 5, 11, 10, 5, 0, 6, 11, 6, 7, 8, 9, 10, 11]
+                        rel material:binding = </World/Robot/RackCamJaws/Looks/CamRubber>
+                        rel material:binding:physics = </World/Robot/RackCamJaws/Looks/CamContact> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        custom float physxCollision:contactOffset = 0.0012
+                        custom float physxCollision:restOffset = 0
+                        point3f[] points = [(0.02, -0.025, -0.0013), (0.02, -0.008, -0.0108), (0.02, 0.004, -0.0108), (0.02, 0.004, 0.0108), (0.02, -0.008, 0.0108), (0.02, -0.025, 0.0013), (0.049, -0.025, -0.0013), (0.049, -0.008, -0.0108), (0.049, 0.004, -0.0108), (0.049, 0.004, 0.0108), (0.049, -0.008, 0.0108), (0.049, -0.025, 0.0013)]
+                        uniform token subdivisionScheme = "none"
+                    }
+                }
+            }
+        }
+
+        def Scope "RackSpringPivots"
+        {
+            def PhysicsRevoluteJoint "VacuumLeftPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/Vacuum/LeftJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.267, -0.199, 0.676)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, -0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -80
+                float physics:upperLimit = 0
+            }
+
+            def PhysicsRevoluteJoint "VacuumRightPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/Vacuum/RightJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.193, -0.199, 0.676)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, -0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = 0
+                float physics:upperLimit = 80
+            }
+
+            def PhysicsRevoluteJoint "ToiletClothLeftPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/ToiletCloth/LeftJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.233, 0.048, 0.676)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -80
+                float physics:upperLimit = 0
+            }
+
+            def PhysicsRevoluteJoint "ToiletClothRightPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/ToiletCloth/RightJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.307, 0.048, 0.676)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = 0
+                float physics:upperLimit = 80
+            }
+
+            def PhysicsRevoluteJoint "BrushLeftPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/Brush/LeftJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.243, 0.2, 0.6705)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = -80
+                float physics:upperLimit = 0
+            }
+
+            def PhysicsRevoluteJoint "BrushRightPivot" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                displayName = "带扭簧的卡扣铰链"
+            )
+            {
+                float drive:angular:physics:damping = 0.008
+                float drive:angular:physics:maxForce = 0.038
+                float drive:angular:physics:stiffness = 0.068
+                float drive:angular:physics:targetPosition = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </World/Robot/Base/chassis>
+                rel physics:body1 = </World/Robot/RackCamJaws/Brush/RightJaw>
+                bool physics:collisionEnabled = 0
+                uniform bool physics:excludeFromArticulation = 1
+                bool physics:jointEnabled = 1
+                point3f physics:localPos0 = (-0.317, 0.2, 0.6705)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                float physics:lowerLimit = 0
+                float physics:upperLimit = 80
+            }
+        }
+
+        over "Base"
+        {
+            over "chassis"
+            {
+                over "CleaningToolRack"
+                {
+                    over "VacuumSaddle"
+                    {
+                        over "HorizontalHolder"
+                        {
+                            over "LeftJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "RightJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "OpenCollision" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "ClosedCollision" (
+                                active = false
+                            )
+                            {
+                            }
+                        }
+                    }
+
+                    over "ToiletClothSaddle"
+                    {
+                        over "HorizontalHolder"
+                        {
+                            over "LeftJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "RightJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "OpenCollision" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "ClosedCollision" (
+                                active = false
+                            )
+                            {
+                            }
+                        }
+                    }
+
+                    over "BrushSaddle"
+                    {
+                        over "HorizontalHolder"
+                        {
+                            over "LeftJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "RightJaw" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "OpenCollision" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "ClosedCollision" (
+                                active = false
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

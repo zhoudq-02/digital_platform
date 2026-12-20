@@ -1,0 +1,462 @@
+#usda 1.0
+(
+    doc = "Twin-pivot rubber clamp covers for the cleaning rack. The original latch, guides and motion colliders continue to drive docking."
+)
+
+class Mesh "CleaningRackChamferedCover"
+{
+    float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+    int[] faceVertexCounts = [8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8]
+    int[] faceVertexIndices = [7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 26, 27, 28, 29, 30, 31]
+    point3f[] points = [
+        (-0.281, -0.39, -0.5), (0.281, -0.39, -0.5), (0.39, -0.281, -0.5), (0.39, 0.281, -0.5), (0.281, 0.39, -0.5), (-0.281, 0.39, -0.5), (-0.39, 0.281, -0.5), (-0.39, -0.281, -0.5),
+        (-0.36, -0.5, -0.32), (0.36, -0.5, -0.32), (0.5, -0.36, -0.32), (0.5, 0.36, -0.32), (0.36, 0.5, -0.32), (-0.36, 0.5, -0.32), (-0.5, 0.36, -0.32), (-0.5, -0.36, -0.32),
+        (-0.36, -0.5, 0.38), (0.36, -0.5, 0.38), (0.5, -0.36, 0.38), (0.5, 0.36, 0.38), (0.36, 0.5, 0.38), (-0.36, 0.5, 0.38), (-0.5, 0.36, 0.38), (-0.5, -0.36, 0.38),
+        (-0.281, -0.39, 0.5), (0.281, -0.39, 0.5), (0.39, -0.281, 0.5), (0.39, 0.281, 0.5), (0.281, 0.39, 0.5), (-0.281, 0.39, 0.5), (-0.39, 0.281, 0.5), (-0.39, -0.281, 0.5)
+    ]
+    uniform token subdivisionScheme = "none"
+}
+
+class Mesh "CleaningRackGripBase"
+{
+    float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.3)]
+    int[] faceVertexCounts = [8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8]
+    int[] faceVertexIndices = [7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 26, 27, 28, 29, 30, 31]
+    point3f[] points = [
+        (-0.281, -0.39, -0.5), (0.281, -0.39, -0.5), (0.39, -0.281, -0.5), (0.39, 0.281, -0.5), (0.281, 0.39, -0.5), (-0.281, 0.39, -0.5), (-0.39, 0.281, -0.5), (-0.39, -0.281, -0.5),
+        (-0.36, -0.5, -0.32), (0.36, -0.5, -0.32), (0.5, -0.36, -0.32), (0.5, 0.36, -0.32), (0.36, 0.5, -0.32), (-0.36, 0.5, -0.32), (-0.5, 0.36, -0.32), (-0.5, -0.36, -0.32),
+        (-0.36, -0.5, 0.18), (0.36, -0.5, 0.18), (0.5, -0.36, 0.18), (0.5, 0.36, 0.18), (0.36, 0.5, 0.18), (-0.36, 0.5, 0.18), (-0.5, 0.36, 0.18), (-0.5, -0.36, 0.18),
+        (-0.281, -0.39, 0.3), (0.281, -0.39, 0.3), (0.39, -0.281, 0.3), (0.39, 0.281, 0.3), (0.281, 0.39, 0.3), (-0.281, 0.39, 0.3), (-0.39, 0.281, 0.3), (-0.39, -0.281, 0.3)
+    ]
+    uniform token subdivisionScheme = "none"
+}
+
+# These covers share the original latch placement. The two lever cheeks follow
+# its existing Y rotation and the two grip pads follow each sliding hook.
+over "ChassisLatchModel"
+{
+    def Scope "CleaningRackClampLooks"
+    {
+        def Material "ArmPolymer"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/ArmPolymer/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.024, 0.028, 0.032)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.39
+                token outputs:surface
+            }
+        }
+
+        def Material "GripRubber"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/GripRubber/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.035, 0.039, 0.042)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+
+        def Material "RubberTread"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/RubberTread/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.058, 0.062, 0.064)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.87
+                token outputs:surface
+            }
+        }
+
+        def Material "GraphiteMount"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.104, 0.115, 0.125)
+                float inputs:metallic = 0.42
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "SteelPivot"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/SteelPivot/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.57, 0.63, 0.67)
+                float inputs:metallic = 0.74
+                float inputs:roughness = 0.28
+                token outputs:surface
+            }
+        }
+
+        def Material "LimePivotCap"
+        {
+            token outputs:surface.connect = </ChassisLatchModel/CleaningRackClampLooks/LimePivotCap/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.31, 0.68, 0.039)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+    }
+
+    over "Pedestal" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+    }
+
+    over "MountingFoot" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+    }
+
+    over "GuideLeft"
+    {
+        over "OuterRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+        over "InnerRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+        over "Shoe" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+    }
+
+    over "GuideRight"
+    {
+        over "OuterRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+        over "InnerRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+        over "Shoe" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        }
+    }
+
+    # The collider still occupies this cylinder. The visible axle pieces below
+    # all fit within its original radius and along the same Y axis.
+    over "HingePin"
+    {
+        token visibility = "invisible"
+    }
+
+    def Cylinder "VisiblePivotAxle" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.103
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+        double radius = 0.0036
+        double3 xformOp:translate = (0.092, 0, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "LeftPivotCollar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0045
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/SteelPivot>
+        double radius = 0.00475
+        double3 xformOp:translate = (0.092, -0.0388, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "RightPivotCollar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0045
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/SteelPivot>
+        double radius = 0.00475
+        double3 xformOp:translate = (0.092, 0.0388, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "LeftPivotWasher" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0037
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/SteelPivot>
+        double radius = 0.0049
+        double3 xformOp:translate = (0.092, -0.0507, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "RightPivotWasher" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0037
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/SteelPivot>
+        double radius = 0.0049
+        double3 xformOp:translate = (0.092, 0.0507, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "LeftPivotCap" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0013
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/LimePivotCap>
+        double radius = 0.0038
+        double3 xformOp:translate = (0.092, -0.053, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "RightPivotCap" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Y"
+        double height = 0.0013
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/LimePivotCap>
+        double radius = 0.0038
+        double3 xformOp:translate = (0.092, 0.053, -0.009)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    over "Lever"
+    {
+        # The narrow bridge and two rounded covers fit inside the original
+        # crossbar volume in each of the eleven locking steps. The cheeks
+        # reach past the bridge, leaving the U-shaped mouth open.
+        over Mesh "Crossbar" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend inherits = </CleaningRackChamferedCover>
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GraphiteMount>
+            float3 xformOp:scale = (0.0076, 0.0528, 0.0056)
+            double3 xformOp:translate = (-0.002, 0, -0.0017)
+        }
+
+        def Mesh "LeftPivotArm" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend inherits = </CleaningRackChamferedCover>
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/ArmPolymer>
+            float3 xformOp:scale = (0.0178, 0.013, 0.0098)
+            double3 xformOp:translate = (-0.007, -0.032, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "RightPivotArm" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend inherits = </CleaningRackChamferedCover>
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/ArmPolymer>
+            float3 xformOp:scale = (0.0178, 0.013, 0.0098)
+            double3 xformOp:translate = (-0.007, 0.032, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        over Mesh "Handle" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend inherits = </CleaningRackChamferedCover>
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GripRubber>
+        }
+    }
+
+    over Mesh "HookLeft" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend inherits = </CleaningRackGripBase>
+    )
+    {
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GripRubber>
+
+        def Xform "GripTreads" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/RubberTread>
+
+            def Mesh "Rib1" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (-0.29, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib2" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (-0.097, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib3" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (0.097, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib4" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (0.29, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    over Mesh "HookRight" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend inherits = </CleaningRackGripBase>
+    )
+    {
+        rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/GripRubber>
+
+        def Xform "GripTreads" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </ChassisLatchModel/CleaningRackClampLooks/RubberTread>
+
+            def Mesh "Rib1" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (-0.29, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib2" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (-0.097, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib3" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (0.097, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "Rib4" (
+                prepend inherits = </CleaningRackChamferedCover>
+            )
+            {
+                float3 xformOp:scale = (0.105, 0.65, 0.23)
+                double3 xformOp:translate = (0.29, 0, 0.375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+}
+
+# The vacuum lever already has a wider, offset pin to clear its hose and dock.
+# Its visual axle and outer cap follow that envelope without moving the pin.
+over "World"
+{
+    over "Robot"
+    {
+        over "Base"
+        {
+            over "chassis"
+            {
+                over "CleaningToolRack"
+                {
+                    over "VacuumSaddle"
+                    {
+                        over "Latch"
+                        {
+                            over "VisiblePivotAxle"
+                            {
+                                double height = 0.161
+                                double3 xformOp:translate = (0.092, -0.029, -0.009)
+                            }
+
+                            over "LeftPivotWasher"
+                            {
+                                double3 xformOp:translate = (0.092, -0.1087, -0.009)
+                            }
+
+                            over "LeftPivotCap"
+                            {
+                                double3 xformOp:translate = (0.092, -0.111, -0.009)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,110 @@
+<section id="stall-fit-v1" class="tabular-nums">
+<style>
+#stall-fit-v1{display:grid;gap:calc(var(--font-size-base)*.8);--ink:var(--viz-series-1);--hair:color-mix(in srgb,var(--foreground) 40%,var(--background));--wall:color-mix(in srgb,var(--foreground) 10%,var(--background))}
+#stall-fit-v1 .fit-view{width:100%;display:block;max-height:345px}
+#stall-fit-v1 .fit-view :is(path,line,circle,rect){vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#stall-fit-v1 .fit-view text{fill:var(--foreground);text-anchor:middle;dominant-baseline:central}
+#stall-fit-v1 .fit-view .fit-guide{stroke:var(--hair);stroke-dasharray:5 4;fill:none}
+#stall-fit-v1 .fit-view .fit-solid{fill:var(--wall);stroke:var(--hair)}
+#stall-fit-v1 .fit-view .fit-body{fill:color-mix(in srgb,var(--ink) 11%,var(--background));stroke:var(--ink);stroke-width:1.5}
+#stall-fit-v1 .fit-view .fit-risk{fill:var(--red);opacity:.38}
+#stall-fit-v1 .fit-view .fit-dim{stroke:var(--foreground);fill:none}
+</style>
+<h3>隔间直进净空 · 俯视估算</h3>
+<label class="form-label">行驶状态 · 长 × 宽（mm）
+<select class="form-select" id="fit-vehicle">
+<option value="proposal">紧凑整机设计目标　650 × 580</option>
+<option value="current">当前整机含软管　797 × 783</option>
+<option value="bare">RANGER AIR 裸底盘　552 × 500</option>
+</select></label>
+<svg class="fit-view" id="fit-plan" role="img" aria-label="车体中心沿门洞中心线直行时的平面包络">
+<g id="fit-world">
+<rect id="fit-lane" y="-535" height="1070" fill="var(--ink)" fill-opacity=".055"/>
+<path class="fit-guide" id="fit-edges"/>
+<path class="fit-solid" id="fit-walls"/>
+<g id="fit-rot">
+<rect id="fit-envelope" class="fit-body" fill-opacity=".4" stroke-dasharray="5 3"/>
+<g id="fit-frame">
+<rect class="fit-body" x="-245" y="-275" width="490" height="550" rx="38"/>
+<g fill="var(--ink)">
+<rect x="-258" y="-211" width="55" height="140" rx="16"/>
+<rect x="203" y="-211" width="55" height="140" rx="16"/>
+<rect x="-258" y="71" width="55" height="140" rx="16"/>
+<rect x="203" y="71" width="55" height="140" rx="16"/>
+</g>
+<path d="M-45 -216L0 -244L45 -216" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g id="fit-arm" fill="var(--background)" stroke="var(--ink)">
+<rect x="-175" y="110" width="350" height="118" rx="15"/>
+<path d="M-70 130V208 M70 130V208" fill="none"/>
+<circle cx="0" cy="-48" r="90"/>
+<path d="M-25 -54Q-25 -77 0 -77L101 -77Q126 -77 126 -52V48H73V-25H0Q-25 -25 -25 -54Z"/>
+<circle cx="0" cy="-51" r="14"/>
+</g>
+</g>
+<path id="fit-hose" d="M190 116C302 135 415 115 415 192S325 260 222 230" stroke="var(--ink)" stroke-width="3" fill="none"/>
+</g>
+<rect class="fit-risk" id="fit-risk-l" y="-530" height="1060"/>
+<rect class="fit-risk" id="fit-risk-r" y="-530" height="1060"/>
+<path class="fit-dim" id="fit-dims"/>
+</g>
+<text id="fit-door-text"></text>
+<text id="fit-width-text"></text>
+</svg>
+<div class="viz-controls">
+<label class="form-label">可用净宽　<output id="fit-opening"></output>
+<input class="form-range" id="fit-width" type="range" min="500" max="1250" value="700" step="1"></label>
+<label class="form-label">车身偏角　<output id="fit-heading"></output>
+<input class="form-range" id="fit-yaw" type="range" min="-15" max="15" step="1" value="0"></label>
+</div>
+<div role="status" aria-live="polite" id="fit-output"></div>
+<div class="text-small text-muted">虚线为外廓投影，按车体中心对准门中线，单侧预留目标 50 mm。</div>
+<script>
+(()=>{
+ const root=document.getElementById('stall-fit-v1');
+ const el=name=>root.querySelector('#fit-'+name);
+ const vehicle=el('vehicle'),width=el('width'),yaw=el('yaw'),plan=el('plan');
+ const configs={proposal:[325,325,290,290],current:[400,397,352,431],bare:[276,276,250,250]};
+ function attrs(name,map){for(const [k,v] of Object.entries(map)) el(name).setAttribute(k,v)}
+ function draw(){
+  const mode=vehicle.value,[f,b,l,r]=configs[mode],w=+width.value,h=w/2,angle=+yaw.value,rad=angle*Math.PI/180;
+  const corners=[-l,r].flatMap(x=>[-f,b].map(y=>x*Math.cos(rad)-y*Math.sin(rad)));
+  const a=Math.min(...corners),z=Math.max(...corners),left=h+a,right=h-z,min=Math.min(left,right);
+  const W=plan.clientWidth||600,H=Math.min(345,Math.round(.72*W+50)),s=Math.min(W/1650,(H-54)/1210);
+  attrs('plan',{viewBox:'0 0 '+W+' '+H,height:H});
+  attrs('world',{transform:'translate('+W/2+' '+H/2+') scale('+s+')'});
+  attrs('lane',{x:a,width:z-a});
+  attrs('edges',{d:'M'+a+' -539V540 M'+z+' -539V540'});
+  attrs('walls',{d:'M-804 -57H'+(-h)+'V57H-804Z M804 -57H'+h+'V57H804Z'});
+  attrs('rot',{transform:'rotate('+angle+')'});
+  attrs('envelope',{x:-l,y:-f,width:l+r,height:f+b});
+  attrs('frame',{transform:'scale('+Math.min(l,r)/260+' '+Math.min(f,b)/280+')'});
+  attrs('arm',{display:mode==='bare'?'none':'inline'});
+  attrs('hose',{display:mode==='current'?'inline':'none'});
+  attrs('risk-l',{x:a,width:Math.max(0,-left)});
+  attrs('risk-r',{x:h,width:Math.max(0,-right)});
+  attrs('dims',{d:'M'+(-h)+' -550H'+h+' M'+(-h)+' -580V-520 M'+h+' -580V-520 M'+a+' 550H'+z+' M'+a+' 520V580 M'+z+' 520V580'});
+  attrs('door-text',{x:W/2,y:H/2-550*s-17});
+  attrs('width-text',{x:W/2+(a+z)*s/2,y:H/2+550*s+17});
+  el('door-text').textContent='净宽 '+w+' mm';
+  el('width-text').textContent='投影宽 '+Math.round(z-a)+' mm';
+  el('opening').textContent=w+' mm';
+  el('heading').textContent=angle+'°';
+  const result=min<0?'外廓超出':min<50?'预留不足':'达到预留目标';
+  el('output').textContent='左侧 '+left.toFixed(1)+' mm　右侧 '+right.toFixed(1)+' mm　'+result;
+  plan.setAttribute('aria-label',vehicle.selectedOptions[0].textContent+'，'+el('door-text').textContent+'，'+el('output').textContent);
+ }
+ function apply(state){
+  const data=state?.modelContent||{};
+  vehicle.value=Object.keys(configs).includes(data.mode)?data.mode:'proposal';
+  width.value=Number.isFinite(data.gapMM)?data.gapMM:700;
+  yaw.value=Number.isFinite(data.yawDeg)?data.yawDeg:0;
+  draw();
+ }
+ apply(window.openai?.widgetState);
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)apply(g.widgetState)});
+ root.addEventListener('input',draw);
+ root.addEventListener('change',()=>{draw();window.openai?.setWidgetState?.({modelContent:{mode:vehicle.value,gapMM:+width.value,yawDeg:+yaw.value},privateContent:null})?.catch(()=>{})});
+ new ResizeObserver(draw).observe(plan);
+})();
+</script>
+</section>

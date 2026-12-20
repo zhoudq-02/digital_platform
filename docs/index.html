@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>清洁机器人数字孪生平台 v1.0.0 · 技术架构与实现效果展示门户</title>
+  <style>
+    :root {
+      --bg: #0b161f;
+      --bg-elev: #11222e;
+      --bg-card: #152a38;
+      --border: #274457;
+      --accent: #5ce6c4;
+      --accent-dim: rgba(92, 230, 196, 0.14);
+      --accent-2: #5cb8ff;
+      --warn: #ffb454;
+      --danger: #ff6b6b;
+      --text: #eaf3f8;
+      --muted: #9db4c3;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 15.5px/1.65 system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 18% 0%, #163344 0%, var(--bg) 52%);
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 22, 31, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--text); }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); font-weight: 500; text-decoration: none; transition: color .15s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 52px 0 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-dim); border: 1px solid rgba(92, 230, 196, 0.35);
+      color: var(--accent); font-size: 12.5px; font-weight: 600; letter-spacing: .04em;
+    }
+    h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.2; margin: 14px 0 14px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tag {
+      padding: 4px 10px; border-radius: 7px; font-size: 12.5px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: #c7dbe6;
+    }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 14.5px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      cursor: pointer; text-decoration: none !important; transition: transform .15s, filter .15s, border-color .15s;
+    }
+    .btn:hover { filter: brightness(1.12); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #082026; border-color: var(--accent); }
+    .hero-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,.36);
+    }
+    .hero-card img { width: 100%; display: block; aspect-ratio: 16/11; object-fit: cover; cursor: zoom-in; }
+    .hero-caption { padding: 12px 16px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin: 12px 0 44px;
+    }
+    .kpi {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .kpi-label { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section.block { padding: 36px 0; border-top: 1px solid rgba(39, 68, 87, 0.55); }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head small { color: var(--accent); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+    .sec-head h2 { margin: 4px 0 8px; font-size: clamp(22px, 2.6vw, 30px); }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 820px; }
+
+    /* Interactive Sandbox Tabs */
+    .sandbox {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+      background: #0d1b25; border-bottom: 1px solid var(--border); align-items: center; justify-content: space-between;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: #164a46; color: var(--text); border-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .demo-frame { width: 100%; height: 690px; border: 0; display: block; background: #0e1b25; }
+
+    /* Embedded Stall Clearance SVG Tool */
+    .clearance-wrap { padding: 24px; max-width: 880px; margin: 0 auto; }
+    #stall-fit-v1 {
+      display: grid; gap: 14px;
+      --ink: #5ce6c4; --hair: rgba(234,243,248,0.38); --wall: rgba(234,243,248,0.1);
+      --foreground: #eaf3f8; --background: #11222e; --red: #ff5d5d;
+    }
+    #stall-fit-v1 .fit-view { width: 100%; display: block; max-height: 350px; background: #0b161f; border-radius: 12px; border: 1px solid var(--border); }
+    #stall-fit-v1 .fit-view :is(path,line,circle,rect) { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    #stall-fit-v1 .fit-view text { fill: var(--foreground); text-anchor: middle; dominant-baseline: central; font-size: 14px; }
+    #stall-fit-v1 .fit-view .fit-guide { stroke: var(--hair); stroke-dasharray: 5 4; fill: none; }
+    #stall-fit-v1 .fit-view .fit-solid { fill: var(--wall); stroke: var(--hair); }
+    #stall-fit-v1 .fit-view .fit-body { fill: rgba(92,230,196,0.12); stroke: var(--ink); stroke-width: 1.6; }
+    #stall-fit-v1 .fit-view .fit-risk { fill: var(--red); opacity: .44; }
+    #stall-fit-v1 .fit-view .fit-dim { stroke: var(--foreground); fill: none; }
+    .viz-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .ctrl-box { background: var(--bg-card); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); }
+    .ctrl-box label { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+    .ctrl-box output { color: var(--accent); font-weight: 700; }
+    .ctrl-box input[type=range], .ctrl-box select {
+      width: 100%; accent-color: var(--accent);
+      background: #0b161f; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit;
+    }
+    .fit-status {
+      padding: 12px 16px; border-radius: 10px; background: #0b161f; border: 1px solid var(--border);
+      font-weight: 600; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* 6 Tech Cards */
+    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+    .card h3 { margin: 6px 0 10px; font-size: 18px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(11,22,31,0.7); border: 1px solid var(--border); color: #bed4e0; }
+
+    /* Quantitative Results */
+    .quant-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    .img-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .img-panel img { width: 100%; display: block; background: #fff; cursor: zoom-in; }
+    .img-panel .pad { padding: 14px 18px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .data-table th, .data-table td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .data-table th { color: var(--muted); font-weight: 600; font-size: 13px; background: rgba(11,22,31,0.45); }
+    .badge-ok { color: var(--accent); font-weight: 700; }
+    .badge-warn { color: var(--warn); font-weight: 700; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .shot {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: transform .16s, border-color .16s;
+    }
+    .shot:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .shot img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; cursor: zoom-in; background: #09131a; }
+    .shot figcaption { padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
+    .shot figcaption b { display: block; color: var(--text); font-size: 14.5px; margin-bottom: 3px; }
+
+    /* SOP Timeline */
+    .sop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+    .sop-step { background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; }
+    .sop-time { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .sop-step h4 { margin: 4px 0 6px; font-size: 16px; }
+    .sop-step p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(5, 11, 16, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; text-align: center; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .quant-grid { grid-template-columns: 1fr; }
+      .demo-frame { height: 560px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>清洁机器人数字孪生平台 v1.0.0</div>
+    <nav class="nav-links">
+      <a href="#sandbox">3D 交互沙盘</a>
+      <a href="#tech">六大核心技术</a>
+      <a href="#results">量化实测效果</a>
+      <a href="#gallery">仿真高清图集</a>
+      <a href="#sop">5分钟演示SOP</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">RANGER AIR · NOVA5 · AG-105-145 · ISAAC SIM 6.2.0</span>
+        <h1>复合移动操作清洁机器人<br>物理级数字孪生与虚实验证平台</h1>
+        <p class="lead">
+          在 OpenUSD + PhysX 120Hz 实时物理世界中 1:1 复刻「全向底盘 + 下沉升降柱 + 六轴机械臂 + 三工位扭簧快换工具舱 + 18点动态避障软管 + 双3D激光雷达与RGB-D手眼视觉」，完成狭窄公厕全流程自主清洁验证与 4 mm 曲面覆盖率量化闭环。
+        </p>
+        <div class="tag-row">
+          <span class="tag">OpenUSD 分层资产</span>
+          <span class="tag">MoveIt 2 动态 OBB 避障</span>
+          <span class="tag">越疆 V4 虚拟控制器闭环</span>
+          <span class="tag">双禾赛 JT128 + 四向 ToF</span>
+          <span class="tag">Berxel iHawk100R 手眼同步</span>
+          <span class="tag">SAM 3 / YOLOE-26x 分割</span>
+          <span class="tag">SDL2 手柄 6DoF 综合 P 控制</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#sandbox">立即体验 3D 交互沙盘</a>
+          <a class="btn" href="#results">查看覆盖率实测对比</a>
+          <a class="btn" href="SHOWCASE.md">阅读完整展示方案 (Markdown)</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="media/cleaning_selection.png" alt="清洁机器人数字孪生平台主操控台与双相机实时视图" data-zoom>
+        <div class="hero-caption">
+          <span>平台主操控台：RTX 主视图 + 腕部/车头双相机 + 跨区多工位队列控制</span>
+          <span>点击图片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">120 Hz · 1.0x</div>
+        <div class="kpi-label">CPU 刚体 + GPU RTX 自适应实时物理步进</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">~4 mm 网格</div>
+        <div class="kpi-label">三维洁具曲面实测位姿面积加权覆盖统计</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">97.91% / 100%</div>
+        <div class="kpi-label">洗手台台面与 30mm 盆沿优化后实测覆盖率</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">≤ 0.6% 偏差</div>
+        <div class="kpi-label">9 组工位×工具「规划 vs PhysX 实测」跟踪误差</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">12 套单测</div>
+        <div class="kpi-label">覆盖路线、覆盖率、软管、MoveIt 与控制器协议</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Sandboxes -->
+  <section class="block" id="sandbox">
+    <div class="sec-head">
+      <small>Interactive 3D &amp; Engineering Sandboxes</small>
+      <h2>零依赖在线三维实测交互沙盘</h2>
+      <p>无需安装 Isaac Sim 或显卡环境，直接点击下方标签切换体验仿真导出的三维洁具覆盖点云、整车双激光雷达扫描点云以及隔间门洞直进净空测算。</p>
+    </div>
+
+    <div class="sandbox">
+      <div class="tab-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="pane-cov">① 便器三工位 3D 覆盖率点云</button>
+          <button class="tab-btn" data-tab="pane-lidar">② 清洁车双 JT128 雷达与 3D 点云</button>
+          <button class="tab-btn" data-tab="pane-clearance">③ 隔间门洞净空与偏角测算器</button>
+          <button class="tab-btn" data-tab="pane-jt128">④ 前后雷达离地高度标定视图</button>
+        </div>
+        <a class="btn" id="open-standalone" href="demos/restroom-coverage.html" target="_blank" rel="noopener" style="padding:6px 12px;font-size:13px;">新窗口全屏打开 ↗</a>
+      </div>
+
+      <div class="tab-pane active" id="pane-cov" data-href="demos/restroom-coverage.html">
+        <iframe class="demo-frame" src="demos/restroom-coverage.html" title="便器清洁仿真覆盖实测三维点云"></iframe>
+      </div>
+
+      <div class="tab-pane" id="pane-lidar" data-href="demos/ranger-lidar.html">
+        <iframe class="demo-frame" src="demos/ranger-lidar.html" loading="lazy" title="清洁车双雷达与三维扫描点云"></iframe>
+      </div>
+
+      <div class="tab-pane" id="pane-clearance" data-href="demos/ranger-lidar.html">
+        <div class="clearance-wrap">
+          <div id="stall-fit-v1">
+            <div>
+              <h3 style="margin:0 0 6px;">隔间直进净空 · 俯视包络动态评估</h3>
+              <p style="margin:0;color:var(--muted);font-size:14px;">对比不同整车结构方案在标准公厕隔间门洞下的横向余量（单侧安全预留目标 ≥ 50 mm），直观呈现内嵌工具舱与顶置引出软管设计的工程必要性。</p>
+            </div>
+            <div class="viz-controls">
+              <div class="ctrl-box">
+                <label for="fit-vehicle">行驶状态外廓方案（长 × 宽 mm）</label>
+                <select id="fit-vehicle">
+                  <option value="proposal">紧凑内嵌整机目标　650 × 580</option>
+                  <option value="cleaner" selected>当前清洁整车收拢态　639 × 578</option>
+                  <option value="current">外露软管早期方案　797 × 783</option>
+                  <option value="bare">RANGER AIR 裸底盘　552 × 500</option>
+                </select>
+              </div>
+              <div class="ctrl-box">
+                <label for="fit-width">隔间门洞可用净宽 <output id="fit-opening">700 mm</output></label>
+                <input id="fit-width" type="range" min="500" max="1250" value="700" step="1">
+              </div>
+              <div class="ctrl-box">
+                <label for="fit-yaw">进门车身偏航角 <output id="fit-heading">0°</output></label>
+                <input id="fit-yaw" type="range" min="-15" max="15" value="0" step="1">
+              </div>
+            </div>
+            <svg class="fit-view" id="fit-plan" role="img" aria-label="车体中心沿门洞中心线直行时的平面包络">
+              <g id="fit-world">
+                <rect id="fit-lane" y="-535" height="1070" fill="#5ce6c4" fill-opacity=".06"/>
+                <path class="fit-guide" id="fit-edges"/>
+                <path class="fit-solid" id="fit-walls"/>
+                <g id="fit-rot">
+                  <rect id="fit-envelope" class="fit-body" fill-opacity=".4" stroke-dasharray="5 3"/>
+                  <g id="fit-frame">
+                    <rect class="fit-body" x="-245" y="-275" width="490" height="550" rx="38"/>
+                    <g fill="#5ce6c4">
+                      <rect x="-258" y="-211" width="55" height="140" rx="16"/>
+                      <rect x="203" y="-211" width="55" height="140" rx="16"/>
+                      <rect x="-258" y="71" width="55" height="140" rx="16"/>
+                      <rect x="203" y="71" width="55" height="140" rx="16"/>
+                    </g>
+                    <path d="M-45 -216L0 -244L45 -216" fill="none" stroke="#5ce6c4" stroke-width="2"/>
+                    <g id="fit-arm" fill="#11222e" stroke="#5ce6c4">
+                      <rect x="-175" y="110" width="350" height="118" rx="15"/>
+                      <path d="M-70 130V208 M70 130V208" fill="none"/>
+                      <circle cx="0" cy="-48" r="90"/>
+                      <path d="M-25 -54Q-25 -77 0 -77L101 -77Q126 -77 126 -52V48H73V-25H0Q-25 -25 -25 -54Z"/>
+                      <circle cx="0" cy="-51" r="14"/>
+                    </g>
+                  </g>
+                  <path id="fit-hose" d="M190 116C302 135 415 115 415 192S325 260 222 230" stroke="#ffb454" stroke-width="3" fill="none"/>
+                </g>
+                <rect class="fit-risk" id="fit-risk-l" y="-530" height="1060"/>
+                <rect class="fit-risk" id="fit-risk-r" y="-530" height="1060"/>
+                <path class="fit-dim" id="fit-dims"/>
+              </g>
+              <text id="fit-door-text"></text>
+              <text id="fit-width-text"></text>
+            </svg>
+            <div class="fit-status">
+              <span id="fit-output">计算中...</span>
+              <span style="color:var(--muted);font-weight:400;font-size:13px;">红色阴影表示门框碰撞干涉区；单侧净空目标 ≥ 50 mm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-jt128" data-href="demos/jt128-preview.html">
+        <iframe class="demo-frame" src="demos/jt128-preview.html" loading="lazy" title="禾赛 JT128 前后安装位置标定"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Six Core Technologies -->
+  <section class="block" id="tech">
+    <div class="sec-head">
+      <small>Core Technical Architecture</small>
+      <h2>六大核心技术矩阵</h2>
+      <p>从底层 OpenUSD 刚柔耦合机电仿真到上层避障规划、多模态感知与虚实控制闭环的全栈自研实现。</p>
+    </div>
+
+    <div class="tech-grid">
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 01 · SIMULATION ENGINE</span>
+          <h3>OpenUSD 分层资产与 120Hz 自适应实时引擎</h3>
+          <p>采用 USD Reference 解耦整车、快换工具舱与男女公厕多工位场景；CPU 承载 120 Hz PhysX 刚体接触解算，GPU 负责 RTX 实时光追与双路相机渲染，按帧耗时动态分配 1–7 个物理子步维持 1.0x 实时倍率。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">PhysX 120Hz</span><span class="chip">1.0x 实时调控</span><span class="chip">8h 连续仿真轴</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 02 · MECHATRONICS &amp; HOSES</span>
+          <h3>4WS4WD 全向底盘、快换锁扣与动态避障软管</h3>
+          <p>RANGER AIR 四轮独立转向/驱动配合 0–380 mm 下沉升降柱与 340 mm 可拉出后检修抽屉；橡胶凸轮扭簧卡扣与 PhysX 固定关节复现三工具插拔锁止；18 控制点供水软管每帧执行球体扫掠连续形变避障。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">四轮独立转向</span><span class="chip">扭簧凸轮快换座</span><span class="chip">18点球体扫掠软管</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 03 · MOTION PLANNING &amp; SIM2REAL</span>
+          <h3>独立进程 MoveIt 2 动态 OBB 规划与虚拟控制器</h3>
+          <p>免 ROS 守护进程，主线程实时采集车体、水龙头、已挂载清洁头与抓持工件的有向包围盒（OBB）输入独立 C++17 规划器（KDL 多起点逆解 + RRTConnect + IPTP）；支持对接越疆 NOVA5 V4 虚拟控制器采集 QTarget 回放。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">MoveIt 2 C++17</span><span class="chip">动态 OBB 碰撞环境</span><span class="chip">Dobot V4 TCP 闭环</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 04 · SURFACE COVERAGE ENGINE</span>
+          <h3>4 mm 曲面覆盖率积分、污渍擦除与点选编辑</h3>
+          <p>针对坐便、蹲便、小便器与内嵌洗手台自动生成吸尘/刷洗/冲洗多工序法向贴面轨迹；运行时按 4 mm 细分网格与实测 TCP 位姿实时统计面积覆盖率、动态擦除 CC0 曲面污渍，并支持三维表面直接点选编辑路线。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">4mm 面积加权网格</span><span class="chip">一次性刷头回收补给</span><span class="chip">3D 表面点选编辑</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 05 · 3D LIDAR &amp; TOF OBSTACLE AVOIDANCE</span>
+          <h3>双禾赛 JT128 雷达 + 四向 ToF 三级预测避障</h3>
+          <p>前后双 JT128（59×17 射线，12 m）与四侧向 ToF（13×5 射线，1.5 m）最高 10 Hz 实时射线采样，输出高低回波栅格小地图、轮速里程计/IMU 与世界系 PLY 点云，按 180 / 35 / 5 mm 三级预测包络自动限速停车。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">双 JT128 仿真头</span><span class="chip">10Hz 实时小地图</span><span class="chip">PLY 世界系点云导出</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-num">PILLAR 06 · VISION MODELS &amp; MULTIMODAL HMI</span>
+          <h3>真机手眼标定同步、开放词汇分割与 6DoF 手柄</h3>
+          <p>同步真机 Berxel iHawk100R 标定内外参与避让盒，独立推理子进程热切换 SAM 3、YOLOE-26x、YOLO26x-seg 与实机五类权重；SDL2 手柄提供 Link6/TCP 综合 P 点平移转姿合成控制与 90 ms 级可视化诊断面板。</p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">SAM 3 / YOLOE-26x</span><span class="chip">手眼标定一键同步</span><span class="chip">SDL2 综合 P 点遥操作</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quantitative Results -->
+  <section class="block" id="results">
+    <div class="sec-head">
+      <small>Quantitative Validation &amp; Optimization</small>
+      <h2>量化实现效果与工程优化实证</h2>
+      <p>通过 4 mm 曲面网格积分对比优化前后轨迹覆盖率，并在虚拟样机阶段提前量化机械臂、宽吸头与隔板/雷达间的真实物理边界。</p>
+    </div>
+
+    <div class="quant-grid">
+      <div class="img-panel">
+        <img src="media/vanity-coverage.png" alt="男厕 02 号洗手台台面吸尘规划前后覆盖率对比" data-zoom>
+        <div class="pad">
+          <b style="display:block;margin-bottom:4px;">男厕 02 号洗手台 · 台面吸尘路线优化实证</b>
+          <span style="color:var(--muted);font-size:13.8px;">利用齐平盆口外 2 mm 悬挑绕行、水龙头两侧分向深入与急弯 &lt; 3 mm 收敛换行策略，台面覆盖率由 <strong style="color:var(--warn)">69.85%</strong> 提升至 <strong style="color:var(--accent)">97.91%</strong>，30 mm 盆沿环带由 <strong style="color:var(--warn)">4.0%</strong> 提升至 <strong style="color:var(--accent)">100.0%</strong>。</span>
+        </div>
+      </div>
+
+      <div class="img-panel" style="padding:16px 18px;">
+        <h3 style="margin:0 0 10px;font-size:17.5px;">便器三工位 × 三工具单次停靠实测矩阵</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>工位</th>
+              <th>外壁吸尘</th>
+              <th>内壁刷洗</th>
+              <th>内壁冲洗</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>坐便器 01</b><br><small style="color:var(--muted)">座圈 98.6%</small></td>
+              <td>预计 34.8%<br><span class="badge-ok">实测 35.1%</span></td>
+              <td>预计 75.1%<br><span class="badge-ok">实测 75.1%</span></td>
+              <td>预计 96.1%<br><span class="badge-ok">实测 96.7%</span></td>
+            </tr>
+            <tr>
+              <td><b>蹲便器 02</b><br><small style="color:var(--muted)">含脚踏与凸沿</small></td>
+              <td>预计 62.5%<br><span class="badge-ok">实测 62.6%</span></td>
+              <td>预计 96.9%<br><span class="badge-ok">实测 97.0%</span></td>
+              <td>预计 100.0%<br><span class="badge-ok">实测 100.0%</span></td>
+            </tr>
+            <tr>
+              <td><b>小便池 01</b><br><small style="color:var(--muted)">窄隔板约束</small></td>
+              <td>预计 7.4%<br><span class="badge-warn">实测 7.7%</span></td>
+              <td>预计 87.6%<br><span class="badge-ok">实测 87.5%</span></td>
+              <td>预计 99.2%<br><span class="badge-ok">实测 99.1%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:14px 0 0;font-size:13.5px;color:var(--muted);">
+          <strong style="color:var(--accent)">关键工程结论：</strong>① 全部 9 组测试中「规划预计 vs PhysX 120Hz 实测」偏差均不超过 <b>0.6%</b>；② 小便池外壁吸尘（7.7%）在开模前精准暴露了 200 mm 宽吸头在壁挂隔板间隙内的转姿几何瓶颈，直接指导窄型吸头改进。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Gallery -->
+  <section class="block" id="gallery">
+    <div class="sec-head">
+      <small>Simulation Visual Gallery</small>
+      <h2>平台实机仿真高清图集</h2>
+      <p>点击任意画面可放大检视模型装配、操控界面、多模型视觉分割与多工位扩展细节。</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="shot">
+        <img src="media/ranger-air.png" alt="清洁整车与 RANGER AIR 裸底盘对照" data-zoom>
+        <figcaption><b>清洁整车与 RANGER AIR 裸底盘</b>下沉升降柱、一体银灰车壳与四轮独立转向模块</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/jt128-front.png" alt="前部禾赛 JT128 激光雷达与升降护套" data-zoom>
+        <figcaption><b>车头 JT128 雷达与内嵌防护罩</b>离地 380 mm 前向三维扫描与车头预览视窗</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/ranger-tool-bay-rear.png" alt="内嵌式三工位快换工具舱" data-zoom>
+        <figcaption><b>内嵌式三工位快换工具舱</b>200mm 吸头、一次性刷头耗材盒、水枪与 32mm 波纹管</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/public_restroom_views.jpg" alt="公共卫生间多区域场景预览" data-zoom>
+        <figcaption><b>公共卫生间全要素孪生场景</b>公共门厅、男女厕独立隔间、带隔板小便池与内嵌洗手台</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/wrist_model_selection.png" alt="腕部 SAM 3 开放词汇实时实例分割" data-zoom>
+        <figcaption><b>腕部 SAM 3 / YOLOE 开放词汇分割</b>实时叠加实例掩膜、置信度、质心与五类随机摆放分拣控制</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/wrist_camera_mount.png" alt="腕部 Berxel iHawk100R RGB-D 装配与碰撞体" data-zoom>
+        <figcaption><b>腕部 iHawk100R 真机手眼同步装配</b>同步实机标定光心位姿、针孔内参与双支架碰撞包围盒</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/gamepad-feedback.png" alt="SDL2 手柄控制与实时可视化反馈面板" data-zoom>
+        <figcaption><b>SDL2 手柄 6DoF 遥操作实时反馈</b>按键高亮、LT/RT 行程百分比与摇杆死区内细微偏移监测</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/tea_brewing.png" alt="多工位大厅沏茶服务物理与动画仿真" data-zoom>
+        <figcaption><b>三区大厅扩展工位：抓杯冲泡与送杯</b>验证同一套移动机械臂在多任务场景下的工位复用能力</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5-Minute Live Demo SOP -->
+  <section class="block" id="sop">
+    <div class="sec-head">
+      <small>Live Workstation Demo Script</small>
+      <h2>现场实机演示 5 分钟黄金动线 (SOP)</h2>
+      <p>在 RTX 工作站执行 <code>python3 start.py</code> 进行现场汇报或验收演示时，推荐按以下 6 幕节奏依次呈现。</p>
+    </div>
+
+    <div class="sop-grid">
+      <div class="sop-step">
+        <div class="sop-time">第 1 幕 · 0:00 – 0:45</div>
+        <h4>场景全景与后部检修抽屉交互</h4>
+        <p>切换整体俯视与公共入口视角展示男女厕布局与双路相机，切至车尾近景鼠标拖拽拉出 340 mm 水箱/集尘箱检修抽屉。</p>
+      </div>
+      <div class="sop-step">
+        <div class="sop-time">第 2 幕 · 0:45 – 1:25</div>
+        <h4>双 3D 雷达扫描与点云导出</h4>
+        <p>开启「3D 雷达与动态避障 → 原地扫描」，展示高低回波小地图、四向最近障碍距离、轮速里程计/IMU 并一键导出 PLY 点云。</p>
+      </div>
+      <div class="sop-step">
+        <div class="sop-time">第 3 幕 · 1:25 – 2:15</div>
+        <h4>三维曲面清扫点可视化编辑</h4>
+        <p>选中男厕 02 号洗手台并开启「显示清扫区域」，演示蓝色计划覆盖区、黄色工具作用圈，以及在三维台面上直接单击增删自定义点。</p>
+      </div>
+      <div class="sop-step">
+        <div class="sop-time">第 4 幕 · 2:15 – 3:35</div>
+        <h4>多工位自动换工具与刚柔耦合清洁</h4>
+        <p>跨洁具多选坐便 01 + 洗手台 02 启动清洁，近景观察 MoveIt 2 避障取还工具、18 点供水管动态避障弯曲、绿色已扫网格增长与污渍消除。</p>
+      </div>
+      <div class="sop-step">
+        <div class="sop-time">第 5 幕 · 3:35 – 4:25</div>
+        <h4>SDL2 手柄综合 P 点遥操作与示教</h4>
+        <p>开启手柄演示 Link6/TCP 平移+转姿同时控制与 Y 键底盘全向切换，配合实时高亮手柄图记录 P1/P2 姿态并顺序回放。</p>
+      </div>
+      <div class="sop-step">
+        <div class="sop-time">第 6 幕 · 4:25 – 5:00</div>
+        <h4>开放词汇腕部视觉与多工位扩展</h4>
+        <p>加载 SAM 3 或 YOLOE-26x 文字提示分割模型，展示腕部 RGB-D 实时实例掩膜定位与五类随机物品自主分拣能力。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    清洁机器人数字孪生平台 v1.0.0 · RANGER AIR + NOVA5 + AG-105-145 · Powered by NVIDIA Isaac Sim 6.2.0 &amp; OpenUSD
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  // Sandbox Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+  const standaloneLink = document.getElementById('open-standalone');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanes.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const pane = document.getElementById(btn.dataset.tab);
+      pane.classList.add('active');
+      if (btn.dataset.tab === 'pane-clearance') {
+        standaloneLink.style.display = 'none';
+        window.dispatchEvent(new Event('resize'));
+      } else {
+        standaloneLink.style.display = 'inline-flex';
+        standaloneLink.href = pane.dataset.href;
+      }
+    });
+  });
+
+  // Lightbox Zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('[data-zoom]').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+  // Interactive Stall Clearance Calculator
+  (() => {
+    const root = document.getElementById('stall-fit-v1');
+    const el = name => root.querySelector('#fit-' + name);
+    const vehicle = el('vehicle'), width = el('width'), yaw = el('yaw'), plan = el('plan');
+    const configs = {
+      proposal: [325, 325, 290, 290],
+      cleaner:  [320, 319, 289, 289],
+      current:  [400, 397, 352, 431],
+      bare:     [276, 276, 250, 250]
+    };
+    function attrs(name, map) { for (const [k, v] of Object.entries(map)) el(name).setAttribute(k, v); }
+    function draw() {
+      const mode = vehicle.value, [f, b, l, r] = configs[mode];
+      const w = +width.value, h = w / 2, angle = +yaw.value, rad = angle * Math.PI / 180;
+      const corners = [-l, r].flatMap(x => [-f, b].map(y => x * Math.cos(rad) - y * Math.sin(rad)));
+      const a = Math.min(...corners), z = Math.max(...corners), left = h + a, right = h - z, min = Math.min(left, right);
+      const W = plan.clientWidth || 720, H = Math.min(345, Math.round(.56 * W + 60)), s = Math.min(W / 1650, (H - 54) / 1210);
+      attrs('plan', { viewBox: '0 0 ' + W + ' ' + H, height: H });
+      attrs('world', { transform: 'translate(' + W / 2 + ' ' + H / 2 + ') scale(' + s + ')' });
+      attrs('lane', { x: a, width: z - a });
+      attrs('edges', { d: 'M' + a + ' -539V540 M' + z + ' -539V540' });
+      attrs('walls', { d: 'M-804 -57H' + (-h) + 'V57H-804Z M804 -57H' + h + 'V57H804Z' });
+      attrs('rot', { transform: 'rotate(' + angle + ')' });
+      attrs('envelope', { x: -l, y: -f, width: l + r, height: f + b });
+      attrs('frame', { transform: 'scale(' + Math.min(l, r) / 260 + ' ' + Math.min(f, b) / 280 + ')' });
+      attrs('arm', { display: mode === 'bare' ? 'none' : 'inline' });
+      attrs('hose', { display: mode === 'current' ? 'inline' : 'none' });
+      attrs('risk-l', { x: a, width: Math.max(0, -left) });
+      attrs('risk-r', { x: h, width: Math.max(0, -right) });
+      attrs('dims', { d: 'M' + (-h) + ' -550H' + h + ' M' + (-h) + ' -580V-520 M' + h + ' -580V-520 M' + a + ' 550H' + z + ' M' + a + ' 520V580 M' + z + ' 520V580' });
+      attrs('door-text', { x: W / 2, y: H / 2 - 550 * s - 16 });
+      attrs('width-text', { x: W / 2 + (a + z) * s / 2, y: H / 2 + 550 * s + 16 });
+      el('door-text').textContent = '门洞净宽 ' + w + ' mm';
+      el('width-text').textContent = '车体投影宽 ' + Math.round(z - a) + ' mm';
+      el('opening').textContent = w + ' mm';
+      el('heading').textContent = angle + '°';
+      const out = el('output');
+      const status = min < 0 ? '❌ 外廓碰撞超出' : min < 50 ? '⚠️ 单侧预留不足 50 mm' : '✅ 达到安全预留目标';
+      out.style.color = min < 0 ? '#ff6b6b' : min < 50 ? '#ffb454' : '#5ce6c4';
+      out.textContent = '左侧净空 ' + left.toFixed(1) + ' mm　|　右侧净空 ' + right.toFixed(1) + ' mm　|　' + status;
+    }
+    root.addEventListener('input', draw);
+    root.addEventListener('change', draw);
+    window.addEventListener('resize', draw);
+    new ResizeObserver(draw).observe(plan);
+    draw();
+  })();
+</script>
+</body>
+</html>
